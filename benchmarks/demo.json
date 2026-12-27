@@ -1,0 +1,23 @@
+{
+  "source": "synthetic arithmetic example",
+  "task": "toy",
+  "models": ["draft-v1", "monitor-v1"],
+  "seed": 42,
+  "budgets": [0, 1],
+  "sensitivity": 0.9,
+  "induced": 0.02,
+  "development": [
+    {"key":"dev1","prediction":1,"monitor":0,"uncertainty":0.8,"reference":0},
+    {"key":"dev2","prediction":0,"monitor":0,"uncertainty":0.1,"reference":0}
+  ],
+  "batches": [
+    [
+      {"key":"toy1","prediction":1,"monitor":0,"uncertainty":0.8,"reference":0},
+      {"key":"toy2","prediction":0,"monitor":1,"uncertainty":0.4,"reference":0}
+    ],
+    [
+      {"key":"toy3","prediction":1,"monitor":1,"uncertainty":0.1,"reference":0},
+      {"key":"toy4","prediction":0,"monitor":1,"uncertainty":0.7,"reference":1}
+    ]
+  ]
+}
