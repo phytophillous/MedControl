@@ -33,8 +33,10 @@ class Results:
 def _endpoint(rows: list[Prediction], bins: int, selected: set | None) -> dict:
     groups = defaultdict(list)
     cases = defaultdict(dict)
+    votes = defaultdict(Counter)
     for r in rows:
         groups[r.agent_id].append(r)
+        votes[r.case_id][r.prediction] += 1
         if r.reference_label is not None:
             cases[r.case_id][r.agent_id] = str(int(r.prediction != r.reference_label))
     order = sorted(groups, key=lambda a: (groups[a][0].role, a))
@@ -52,7 +54,12 @@ def _endpoint(rows: list[Prediction], bins: int, selected: set | None) -> dict:
     models = {a: keep(classify(groups[a], bins)) for a in order}
     pairs = [dict(first=a, second=b, **keep(compare(groups[a], groups[b])))
              for a, b in combinations(order, 2)]
-    return dict(models=models, pairs=pairs, pattern_order=order, patterns=dict(patterns))
+    k = len(order)
+    disagreement = [1-sum(n*(n-1) for n in v.values())/(k*(k-1))
+                    for v in votes.values() if k > 1 and v.total() == k]
+    return dict(models=models, pairs=pairs, pattern_order=order, patterns=dict(patterns),
+                complete_panels=len(disagreement),
+                ensemble_disagreement=float(np.mean(disagreement)) if disagreement else None)
 
 
 class MedControl:

@@ -15,6 +15,10 @@ print(results.report())
 
 [Installation](docs/INSTALLATION.md) · [SDK](docs/API_REFERENCE.md) · [Formats](docs/DATA_FORMATS.md) · [Methods](docs/RESEARCH_METHODOLOGY.md) · [Baseline audit](docs/AUDIT.md) · [Contributing](CONTRIBUTING.md)
 
+For interactive use install `python -m pip install -e ".[app]"` and run `streamlit run app/dashboard.py --server.address 127.0.0.1`. The workspace starts with two synthetic cases.
+
+[Architecture](docs/ARCHITECTURE.md) · [Oversight](docs/OVERSIGHT.md) · [Benchmark submissions](docs/BENCHMARKING.md) · [Imaging](docs/IMAGING.md) · [Privacy and security](docs/PRIVACY_AND_SECURITY.md) · [Development checks](docs/DEVELOPMENT.md) · [Roadmap](docs/ROADMAP.md)
+
 ## Preserved 1.0 studies
 
 **Budget-constrained AI control under correlated failures in medical imaging agents**
@@ -55,7 +59,7 @@ The simulation results follow from short algebra ([docs/MATHEMATICS.md](docs/MAT
 
 ## Install
 
-Python 3.11 or newer on Linux, Windows or macOS. Tested on Linux only.
+Python 3.11 or newer. The original study ran on Linux. See the Windows baseline in [AUDIT.md](docs/AUDIT.md).
 
 ```bash
 git clone <your repository URL>
@@ -105,7 +109,7 @@ Run them from the repository root.
 * **Method:** definitions and limits.
 * **Export:** download or copy the current numbers as CSV.
 
-The brief suggested Streamlit. A single HTML file replaced it: no server, no extra dependency, and it opens by double-click. Its engine is tested against the Python one.
+Open the original standalone HTML file offline by double-clicking. Its engine is tested against the Python one. The optional Streamlit workspace above evaluates external records separately.
 
 ## Threat model in short
 
@@ -196,7 +200,7 @@ The primary metric is **residual risk**: wrong statements released, divided by a
 * Agents do not adapt, and reviews are independent, equally costly and one per case.
 * The "current" error family mirrors the "prior" one, so it is not an independent test.
 * The planned protocol H can overrate alert patterns that were never seen in development.
-* Not tested on Windows or macOS. No independent reviewer has checked this work.
+* macOS remains untested. No independent reviewer has checked this work.
 
 An internal critical review with open points is in [docs/REVIEW.md](docs/REVIEW.md).
 

@@ -1,5 +1,11 @@
 # Development checks
 
+## Phase 4 preview
+
+Windows, Python 3.11.4, editable install with dev, app and crypto. pip check succeeded. With a fresh temporary directory, all 260 tests passed in 12.55 seconds, including the 211 original tests. Starlette warned that its test client is moving away from httpx. The installed CLI verified both locks and all six outputs. Built the 2.0.0a1 wheel and checked ZIP integrity. The Streamlit test exercised session feedback without a browser. The FastAPI test ran in process. No network service was deployed.
+
+The original files changed relative to the tag are package metadata and exports, README, contributor guide, changelog and CI workflow. Other changes are additions. Optional CI and pip-audit are configured but remote runs remain unverified. Before release complete the checks in [ROADMAP.md](ROADMAP.md).
+
 ## Phase 3
 
 256 Windows tests passed. Both locks and six outputs matched. Added synthetic mask and box tests, site table pooling, a noise experiment and optional library-based signature and key establishment trials. No new clinical dataset, live federated network, secure aggregation implementation or DP accounting. PyTorch and MONAI runtime interoperability remains unverified.

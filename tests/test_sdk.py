@@ -34,3 +34,12 @@ def test_simulation():
     mc = MedControl()
     args = dict(condition=Condition(), protocols=["A_none","B_random"], budget=0, seed=3, batches=5)
     assert mc.simulate(**args)["B_random"]["residual_risk"] == pytest.approx(.2)
+
+
+def test_ensemble_without_labels():
+    mc = MedControl()
+    data = mc.load_data([ROW | dict(agent_id=str(i),prediction=i%2,reference_label=None)
+                         for i in range(3)])
+    result = mc.evaluate(data).endpoints["target"]
+    assert result["patterns"] == {}
+    assert result["ensemble_disagreement"] == pytest.approx(2/3)

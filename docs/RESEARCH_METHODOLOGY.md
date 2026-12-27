@@ -1,5 +1,7 @@
 # External classification methodology
 
+Ensemble disagreement is the mean fraction of unordered model pairs with differing predictions per complete case, including unlabeled cases. At least two models are required.
+
 Report each endpoint separately. Each labeled row contributes one observation per model. Missing labels exclude that row from supervised estimates. No independent sampling or confidence interval is implied. Inspect counts before interpreting sparse classes. Split by patient before fitting thresholds, calibrators or policies. Require independent external validation before generalizing.
 
 * Sensitivity (recall) is TP/P, specificity TN/N, precision TP/(TP+FP), F1 is 2TP/(P+TP+FP) and balanced accuracy is mean class recall. Score multiclass outcomes one-vs-rest. Missing denominators yield null. AUROC uses average ranks for ties. AUPRC uses stepwise average precision, summing precision times recall increase over distinct thresholds. Both require two observed classes and complete ranking scores.

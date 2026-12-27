@@ -3,6 +3,8 @@
 ## 2.0.0a1 (unreleased)
 
 Added versioned classification inputs, adapters, paired reliability analysis and a local SDK.
+Added cost-constrained queues, feedback, shift diagnostics, external imaging metrics,
+local site summaries, optional crypto trials, benchmark submissions, FastAPI and Streamlit.
 The original research tree is preserved at v1.0.0.
 
 ## 1.0.0 (2026-12-26)
