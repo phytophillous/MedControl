@@ -1,5 +1,9 @@
 # Development checks
 
+## Phase 3
+
+256 Windows tests passed. Both locks and six outputs matched. Added synthetic mask and box tests, site table pooling, a noise experiment and optional library-based signature and key establishment trials. No new clinical dataset, live federated network, secure aggregation implementation or DP accounting. PyTorch and MONAI runtime interoperability remains unverified.
+
 ## Phase 2
 
 252 Windows tests passed. Both locks and six outputs matched. Added review allocation, separate feedback and numeric window comparisons. The learned policy uses a development lookup table. The correlation policy ranks by conditional joint failure frequency, distinct from phi. Greedy allocation does not guarantee a global optimum. False alarms and delays need a known change time. No hospital drift or reviewer effectiveness has been established. The interactive front end follows separately.
