@@ -4,6 +4,8 @@ Use synthetic or appropriately licensed public material only. Do not upload clin
 
 ## Site experiments
 
+The M1 round coordinator in `medcontrol.federated` adds a versioned study contract, roster validation, missing-case accounting and byte counts to the plaintext simulation. See [multi-site evaluation](FEDERATED_EVALUATION.md).
+
 privacy.local reduces a complete paired label panel to four counts (neither, second only, first only, both wrong), model versions, task and label. Counts expose cohort size, marginal and joint errors, and can reveal rare events. aggregate assumes disjoint sites and pools plaintext tables. It cannot detect repeated patients across sites. Pooled phi can differ from within-site phi. Do not average site AUROCs to obtain a pooled AUROC.
 
 An honest-but-curious coordinator, colluding sites, forged records and repeated overlapping queries are risks. SecureSum is only a client interface. Before networking, require authenticated encrypted transport, approved cohorts, minimum participation, replay controls, suppression of small groups, audited query limits and review of dropout and collusion assumptions. Evaluate [Flower SecAgg+](https://flower.ai/docs/framework/main/en/ref-api/flwr.server.workflow.SecAggPlusWorkflow.html) for integer summation with explicit bounds, encoding tests and no unintended example reweighting. Consider audited MPC for nonadditive functions. Neither backend is deployed.

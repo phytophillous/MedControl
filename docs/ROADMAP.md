@@ -6,11 +6,11 @@ Baseline fcd995c. These milestones refine the original four phases. A checked it
 
 ### M1 — Multi-site evaluation on synthetic data (1–5, 10, 12, 17)
 
-Current privacy.local produces a paired error table. aggregate pools plaintext tables and cannot identify repeated submissions.
+Implemented in medcontrol.federated. See [multi-site evaluation](FEDERATED_EVALUATION.md) and tests/test_federated.py.
 
-- [ ] Define a versioned round, site and cohort contract including model versions, class mapping and missing-label policy. Reject mixed contracts and duplicate submissions.
-- [ ] Run three simulated sites with unequal sizes. Reconcile counts, joint errors, overlap, phi and conditional errors against one pooled SDK evaluation, including missing and constant outcomes.
-- [ ] Test malformed and absent submissions. Report included and excluded counts and exchanged bytes. Keep raw records local. State the disjoint-patient assumption.
+- [x] Define a versioned round, site and cohort contract including model versions, class mapping and missing-label policy. Reject mixed contracts and duplicate submissions.
+- [x] Run three simulated sites with unequal sizes. Reconcile counts, joint errors, overlap, phi and conditional errors against one pooled SDK evaluation, including missing and constant outcomes.
+- [x] Test malformed and absent submissions. Report included and excluded counts and exchanged bytes. Keep raw records local. State the disjoint-patient assumption.
 
 ### M2 — Data protection and secure aggregation (7, 10, 13, 17)
 

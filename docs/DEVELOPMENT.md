@@ -1,5 +1,11 @@
 # Development checks
 
+## M1 — Federated evaluation on synthetic data
+
+Windows, Python 3.11.4. All 269 tests passed in 22.09 seconds, including nine new federated regression cases. Both research locks and six saved outputs verified. The original data, configurations, results, figures, standalone dashboard and legacy experiments have no changes relative to v1.0.0. The installed Starlette TestClient emitted its existing httpx deprecation warning.
+
+The three-site multiclass regression matches pooled SDK metrics and failure patterns. Additional parity cases cover all-unlabeled and constant outcomes. Two read-only critical expert reviews checked count definitions and test coverage. The reproducible synthetic example reports incoming JSON bytes and local and pooled estimates. See FEDERATED_EVALUATION.md for the contract and assumptions. Secure aggregation and privacy accounting remain M2 and M3 work.
+
 ## Phase 4 preview
 
 Windows, Python 3.11.4, editable install with dev, app and crypto. pip check succeeded. With a fresh temporary directory, all 260 tests passed in 12.55 seconds, including the 211 original tests. Starlette warned that its test client is moving away from httpx. The installed CLI verified both locks and all six outputs. Built the 2.0.0a1 wheel and checked ZIP integrity. The Streamlit test exercised session feedback without a browser. The FastAPI test ran in process. No network service was deployed.

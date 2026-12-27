@@ -1,0 +1,39 @@
+"""M1 demonstration. Run from the checkout with an installed MedControl package."""
+from medcontrol.core.schemas import Model, Prediction
+from medcontrol.federated import RoundContract, SiteCohort, aggregate_round, summarize_site
+
+
+def main() -> None:
+    sites = tuple(SiteCohort(site_id=f"site-{i}", cohort_id=f"synthetic-{i}")
+                  for i in range(1, 4))
+    models = (Model(agent_id="draft", model_version="1"),
+              Model(agent_id="monitor", model_version="1", role="monitor"))
+    contract = RoundContract(
+        round_id="example-1", task="synthetic", endpoint="target",
+        first=models[0], second=models[1], class_mapping=("negative", "positive"),
+        reference_definition="synthetic ground truth", expected_sites=sites,
+    )
+    # Each tuple contains reference, draft and monitor predictions.
+    # None as a prediction means that model did not report the case.
+    cohorts = (
+        [(0, 0, 0), (1, 0, 0)],
+        [(0, 1, 0), (0, 0, 1), (None, 0, 1)],
+        [(0, 0, 0), (1, 0, 1), (1, 0, 0), (0, 0, None)],
+    )
+    payloads = []
+    for site, cohort in zip(sites, cohorts):
+        rows = [
+            Prediction(**model.model_dump(), case_id=f"local-{index}",
+                       task=contract.task, label=contract.endpoint,
+                       reference_label=reference, prediction=prediction)
+            for index, (reference, first, second) in enumerate(cohort)
+            for model, prediction in zip(models, (first, second))
+            if prediction is not None
+        ]
+        payloads.append(summarize_site(contract, site, rows).model_dump_json())
+    report = aggregate_round(contract, payloads)
+    print(report.model_dump_json(indent=2))
+
+
+if __name__ == "__main__":
+    main()

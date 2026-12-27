@@ -29,3 +29,7 @@ evaluate(experiment, metrics=None, bins=10) returns Results with manifest and en
 simulate(condition, protocols, budget, seed, batches, tables=None) wraps the paired simulator. Supply a scenarios.Condition and protocol names such as A_none and B_random. Fit H tables on development batches only. Residual risk requires a release and review mechanism.
 
 [1.0 functions](V1_API.md) remain available.
+
+## Multi-site evaluation
+
+The optional research workflow in `medcontrol.federated` accepts serialized site-level paired error summaries under a shared round contract. See [the multi-site guide](FEDERATED_EVALUATION.md) for a runnable example and interpretation.
