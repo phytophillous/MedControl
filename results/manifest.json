@@ -1,0 +1,55 @@
+{
+  "lock": {
+    "created": "2026-12-26T19:58:00Z",
+    "version": "1.0.0",
+    "calibration": {
+      "planning_batches": 30,
+      "sd_D": 0.019401978806534027,
+      "locked_batches": 246
+    },
+    "fingerprint": {
+      "config": "4b13cc8dde4a2777c7f0b2279293150f3301866b3d8282bef570ddd8d9f7818e",
+      "scenarios": "7e05e0b538804d8bd96f71144f2f36904ef41ceb4b5458ad7998a8053aa0bd38",
+      "agents": "3cf3afa50ec6212a76b3dcdaf5045d1478ed5bc97c7181bd3637ab5df951b418",
+      "evidence": "169e1b33c61e2e3271a239b2b5e31073d4403add0418e09983e25849d81e8e99",
+      "reviewers": "640f4a010a0e181f2a678f023ef14de354c86dc55bd8627b2dcde0b5d1f7c46f",
+      "oversight": "0b24b77d1d8e431474f3ace714faaedfda434863dcee89fdff64dd6e6fb56db1",
+      "metrics": "248791023fcc6fb8f842cf3a6f413dd66887921b6e25d05642912582df60a703",
+      "simulation": "7e4f5459a263c8f5624230c0fa585e4530c638d4a4737887cc4ab2eebda61f8b",
+      "theory": "b8529253091183eb7f91ecba907ee4f138b29cf565c350625f05c614858af1bf",
+      "statistics": "5095b7fbff9acfc938a8bf8d60d4b5996301946efa396c413809d3d9d72c2bdc",
+      "safety_gate": "768a532218242162e1dd026bf45cdad6f3ccafd94a994398abc6b58a8d948b98",
+      "experiments": "70437bbd520cd06b7892ac59b4a7c556b648a18c8e2986d28ce276787c2da08e"
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "os": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "medcontrol": "1.0.0",
+    "commit": "b0d70a3aadec4bb3e06496f10e6db5d4a6294785",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "seconds": {
+    "pilot_corrected": 0.0,
+    "locked": 0.36,
+    "locked_metrics": 1.1,
+    "stress_grid": 41.97,
+    "gate_panel": 0.5,
+    "traces": 0.01
+  },
+  "total_seconds": 43.98,
+  "outputs": {
+    "example_traces.jsonl": "e0e85eac1838055c5cd360842262109eef4abf5199ad799e9f128566a9ee4a43",
+    "gate_panel.csv": "77a1205902ed38cf49a8306cbe296498fff5c1db6114c0476b97e5bc86266d9e",
+    "locked_comparisons.csv": "913f07c873d9b1011f0ee5f80c15e78b0d74faaa1f13a0dc1f84d0a349f6a739",
+    "locked_metrics.csv": "ca551707c97de0d6c099747ccf692653713849e6ba79ed6f53af29d1e3c6f957",
+    "pilot_corrected.json": "6cfa6e8ad1db4672c02dc36136e4a970f570dc8da27c5ac530ed2d3909e84842",
+    "stress_grid.csv": "26db25461a7203c8e4a1f3c299d2b85bf3030ed8a2de97ce0833762668e166ba"
+  }
+}

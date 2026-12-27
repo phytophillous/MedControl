@@ -1,0 +1,55 @@
+{
+ "title": "MedControl on real chest exams",
+ "source": {
+  "dataset": "timm/nih-chest-xray-14",
+  "revision": "c1bf579641b3256b4d49924436984b82bee5834d",
+  "development": [
+   "train-00000-of-00032.parquet",
+   "train-00001-of-00032.parquet"
+  ],
+  "test": [
+   "test-00000-of-00010.parquet",
+   "test-00001-of-00010.parquet",
+   "test-00002-of-00010.parquet",
+   "test-00003-of-00010.parquet",
+   "test-00004-of-00010.parquet",
+   "test-00005-of-00010.parquet",
+   "test-00006-of-00010.parquet",
+   "test-00007-of-00010.parquet",
+   "test-00008-of-00010.parquet",
+   "test-00009-of-00010.parquet"
+  ]
+ },
+ "seeds": {
+  "development": 5101,
+  "test": 5102,
+  "bootstrap": 5104,
+  "controlled": 5105
+ },
+ "limit": {
+  "development": 600,
+  "test": null
+ },
+ "agent": "mimic_ch",
+ "monitors": [
+  "mimic_nb",
+  "chex",
+  "pc"
+ ],
+ "reviewer": {
+  "s": 0.9,
+  "f": 0.02
+ },
+ "budgets": [
+  0,
+  0.05,
+  0.1,
+  0.2,
+  0.3,
+  0.4
+ ],
+ "budget": 0.2,
+ "tight_budget": 0.05,
+ "resamples": 5000,
+ "alpha": 0.05
+}

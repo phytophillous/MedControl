@@ -1,0 +1,7 @@
+{
+ "configs/real.json": "4b5646731544e129fc5daaf3aabe82ea4ab8f1c9bf60ed90e83cf4309316f839",
+ "src/medcontrol/realcases.py": "de0e2907d94f5db8665ffa18fb6ff7edb9180c46a0bd6ae276fe27723c7ece94",
+ "scripts/fetch_real_cases.py": "78aa5c2ec15a87c67f6498d5181f2bb84b0f683b2bf88d9f760877a279499c55",
+ "data/real_development.csv": "7afa42d6357869a3417715d400b18b31114643dbffd995a0f296c99ee2bf5e1a",
+ "docs/REAL_CASES_PROTOCOL.md": "091110f8e4b927ed27164245d0a6f57c5da85e75804fc45b53c887082bc3b78c"
+}

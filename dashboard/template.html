@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MedControl dashboard</title>
+<meta name="claude:search" content="Interactive research dashboard for MedControl, a toolbox on AI oversight with a limited review budget. Real chest X-rays from the public NIH ChestX-ray14 set, read by public AI models: pick a monitor, an oversight rule and a review budget, and see which mistakes slip through. Also a what-if simulator, completed experiments and methods. Marbled blue paint background with frosted glass panels.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Figtree;src:url(__FONT__) format("woff2");font-weight:300 900}
+:root{--ink:#08263b;--soft:#3d5a6d;--line:#b9d3e0;--glass:rgba(246,252,255,.86);--solid:#f6fcff;
+--deep:#07304e;--blue:#1478c4;--teal:#0d8a72;--aqua:#7fdcf2;--warn:#b8431f;--amber:#a85d0b;--grey:#64798a;--violet:#6a48b8;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;color:var(--ink);font:16px/1.5 Figtree,"Segoe UI",system-ui,sans-serif;background:#0b5c86;overflow-x:clip}
+#paint{position:fixed;inset:0;z-index:-1;background:url(__IMAGE__) center/cover}
+#paint canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
+#paint canvas.on{opacity:1}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.glass{background:var(--glass);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.75);border-radius:26px;box-shadow:0 18px 50px -18px rgba(3,38,66,.55),inset 0 1px 0 #fff}
+nav{position:sticky;top:12px;z-index:9;margin:12px auto 0;display:flex;align-items:center;gap:6px;padding:8px 10px;max-width:max-content;border-radius:99px}
+nav b{padding:0 14px 0 10px;font-weight:800;letter-spacing:-.01em}
+nav button{border:0;background:none;font:600 15px Figtree,system-ui;color:var(--ink);padding:0 16px 0 8px;min-height:44px;border-radius:99px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .3s}
+nav button[aria-selected=true]{background:#fff;box-shadow:0 6px 18px -8px rgba(3,38,66,.6)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0a5fa5;outline-offset:2px}
+/* Frosted icon: a colored shape seen through a blurred glass plate */
+.ico{position:relative;width:34px;height:34px;flex:none;display:inline-block;isolation:isolate}
+.ico::before{content:"";position:absolute;width:66%;height:66%;right:0;top:0;border-radius:38%;background:linear-gradient(140deg,var(--c1,#19b5e6),var(--c2,#0a5b9e));transition:transform .6s cubic-bezier(.2,.9,.2,1.2)}
+.ico i{position:absolute;inset:14% 14% 0 0;border-radius:32%;background:linear-gradient(140deg,rgba(255,255,255,.62),rgba(255,255,255,.22));backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,.95);box-shadow:0 5px 12px -5px rgba(4,50,86,.6);display:grid;place-items:center}
+.ico svg{width:62%;height:62%;fill:none;stroke:#063a5f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.big{width:58px;height:58px}
+button:hover .ico::before,.card:hover .ico::before{transform:translate(-22%,22%) rotate(40deg)}
+header{padding:64px 0 30px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:end}
+h1{font-size:clamp(34px,5vw,60px);line-height:1.03;letter-spacing:-.03em;font-weight:800;margin:0;color:#fff;text-wrap:balance;text-shadow:0 2px 26px rgba(2,32,58,.75),0 1px 3px rgba(2,32,58,.6)}
+.answer{padding:22px 24px}
+.answer p{margin:0;font-size:17px}
+.answer strong{font-size:22px;display:block;line-height:1.2;margin-bottom:6px;letter-spacing:-.01em}
+h2{font-size:24px;letter-spacing:-.02em;line-height:1.15;margin:0;font-weight:750}
+h3{font-size:17px;margin:0 0 2px;font-weight:700}
+.sub{color:var(--soft);font-size:14.5px;margin:0}
+.panel{padding:22px 24px}
+.grid{display:grid;gap:18px}
+.lab{grid-template-columns:340px minmax(0,1fr);align-items:start}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kind{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:650;border-radius:99px;padding:5px 13px;background:#fff3dc;color:#6b3d00;margin-bottom:12px}
+.kind.done{background:#d9f4ea;color:#044c3c}
+.kind::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.controls{position:sticky;top:88px;max-height:calc(100vh - 100px);overflow:auto}
+label{display:block;margin-top:13px;font-weight:600;font-size:15px}
+label output{float:right;font-variant-numeric:tabular-nums;font-weight:750;color:#0a5fa5}
+label small{display:block;font-weight:400;color:var(--soft);font-size:13.5px;line-height:1.35}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#0b6fb8,#35c4e8) 0/var(--p,50%) 100% no-repeat,#cfe2ec}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:#cfe2ec}
+input[type=range]::-moz-range-progress{height:8px;border-radius:9px;background:#1b8fd0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:rgba(255,255,255,.92);border:2px solid #0b6fb8;box-shadow:0 4px 12px -3px rgba(4,50,86,.7);transition:transform .2s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
+select{width:100%;min-height:44px;font:600 16px Figtree,system-ui;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:0 12px;background:#fff;margin-top:5px}
+.btn{border:0;border-radius:99px;min-height:44px;padding:0 20px;font:650 15px Figtree,system-ui;cursor:pointer;background:var(--deep);color:#fff;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -10px var(--deep)}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{padding:16px 16px 14px;border-radius:22px;display:grid;gap:8px;transition:transform .35s}
+.card:hover{transform:translateY(-4px)}
+.card b{font-size:32px;line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.card span{font-size:14px;color:var(--soft);line-height:1.3}
+.flow{position:relative;height:290px;margin-top:12px;border-radius:20px;background:linear-gradient(90deg,rgba(20,120,196,.10),rgba(13,138,114,.10));overflow:hidden}
+.lane{position:absolute;top:10px;font-size:14px;font-weight:650;color:var(--deep)}
+.tile{position:absolute;width:26px;height:26px;border-radius:9px;transition:left 1s cubic-bezier(.5,.05,.2,1),top 1s cubic-bezier(.5,.05,.2,1),background .5s;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.95);box-shadow:0 5px 12px -5px rgba(4,50,86,.65);background:#8fc9e4;font-size:14px;font-weight:800;color:#fff}
+.tile.alert{outline:3px solid #e8a02c;outline-offset:1px}
+.tile.ok{background:#0d8a72}.tile.bad{background:#c04a2b}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin-top:10px}
+.key span{display:inline-flex;gap:7px;align-items:center}
+.key i{width:14px;height:14px;border-radius:5px;display:inline-block}
+svg.chart{width:100%;display:block;margin-top:8px;overflow:visible}
+svg.chart text{font:500 13px Figtree,system-ui;fill:var(--soft)}
+svg.chart text.v{fill:var(--ink);font-weight:700}
+svg.chart path.l{fill:none;stroke-width:2.6;stroke-linejoin:round;transition:d .5s}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:4px;border-radius:3px}
+.bars{display:grid;gap:9px;margin-top:12px}
+.bar{display:grid;grid-template-columns:136px 1fr 56px;gap:10px;align-items:center;font-size:15px}
+.bar u{display:flex;height:20px;border-radius:8px;background:#d5e5ee;overflow:hidden;text-decoration:none}
+.bar u i{height:100%;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.heat{display:grid;gap:3px;margin-top:12px;font-size:13.5px}
+.heat div{border-radius:8px;min-height:36px;display:grid;place-items:center;font-variant-numeric:tabular-nums;font-weight:650;transition:background .5s}
+.heat .h{background:none;font-weight:600;color:var(--soft);min-height:24px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:650;color:var(--soft);font-size:14px}
+td,th{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:14px;font-weight:650;background:#d9f4ea;color:#044c3c}
+.tag.no{background:#fde4db;color:#7d2408}.tag.maybe{background:#fff0d2;color:#6b3d00}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--deep);color:#fff;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.35;opacity:0;transition:opacity .15s;max-width:240px}
+section[hidden]{display:none}
+section{animation:rise .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.xrays{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:12px;margin-top:14px}
+.xrays .duo{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:8px}
+.xrays figure{margin:0;position:relative}
+.xrays img{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:#0b2233;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.xrays .case:hover img{transform:scale(1.05)}
+.xrays figcaption{position:absolute;left:6px;bottom:6px;background:rgba(5,30,48,.8);color:#fff;border-radius:99px;padding:1px 8px;font-size:12.5px}
+.xrays .case{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.chip{border:0;border-radius:99px;min-height:40px;padding:0 16px;font:600 15px Figtree,system-ui;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--deep);color:#fff}
+.case{background:rgba(255,255,255,.8);border-radius:18px;padding:13px 15px;font-size:14.5px;border:1px solid #fff}
+.case dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0 0}
+.case dt{color:var(--soft)}.case dd{margin:0;font-weight:600}
+.case .sealed{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+footer{color:#fff;padding:34px 0 60px}
+footer p{max-width:70ch;background:rgba(5,40,66,.78);border-radius:20px;padding:16px 20px;margin:0}
+.gap{margin-top:18px}
+@media(max-width:1000px){.lab,.two,header{grid-template-columns:minmax(0,1fr)}.controls{position:static;max-height:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding-top:36px}}
+@media(max-width:600px){.lane{font-size:13px}nav b,nav .ico{display:none}nav button{padding:0 13px}.wrap{padding:0 12px}.panel{padding:18px 16px}.bar{grid-template-columns:104px 1fr 50px}.tile{width:19px;height:19px;border-radius:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="paint"><canvas></canvas></div>
+<nav class="glass" role="tablist" id="nav"></nav>
+<div class="wrap">
+<header>
+  <h1>Does adding another AI monitor always make things safer?</h1>
+  <div class="glass answer"><strong>No. It depends on the queue and on shared mistakes.</strong><p id="answer"></p></div>
+</header>
+
+<section id="v-real">
+  <div class="grid lab">
+    <div class="glass panel controls">
+      <span class="kind done">Real exams, real AI errors</span>
+      <h2>Choose the oversight</h2>
+      <p class="sub" id="realsub"></p>
+      <label for="rm">Second AI monitor</label><select id="rm"></select>
+      <label for="rp">Oversight rule</label><select id="rp"></select>
+      <label for="rk"><output id="o-rk"></output>Human reviews available<small>out of every 40 cases</small></label><input type="range" id="rk" min="0" max="20" step="1">
+      <label for="rs"><output id="o-rs"></output>Review fixes a wrong draft, %<small>the reviewer is simulated</small></label><input type="range" id="rs" min="0" max="100" step="5">
+      <label for="rf"><output id="o-rf"></output>Review breaks a correct draft, %</label><input type="range" id="rf" min="0" max="20" step="1">
+    </div>
+    <div class="grid">
+      <div class="grid stats" id="rstats"></div>
+      <div class="grid two">
+        <div class="glass panel"><h3>Risk and review budget</h3><p class="sub">Wrong statements released, % of all test patients</p><svg class="chart" id="r1" height="250"></svg><div class="legend" id="rlegend"></div></div>
+        <div class="glass panel"><h3>Mistakes the two AIs share</h3><p class="sub">% of patients where both are wrong. The more alike their training, the more they share.</p><div class="bars" id="rshare"></div><p class="sub gap">Report labels are not perfect. A wrong label makes both AIs look wrong together, so part of this overlap may be label error.</p></div>
+      </div>
+      <div class="glass panel">
+        <div class="row" style="justify-content:space-between"><div><h2>40 real patients</h2><p class="sub" id="rline"></p></div><button class="btn" id="ragain">Draw 40 others</button></div>
+        <div class="row gap" id="rfilter" role="group" aria-label="Show"></div>
+        <div class="xrays" id="xrays"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="v-explore" hidden>
+  <div class="grid lab">
+    <div class="glass panel controls">
+      <span class="kind">Hypothetical settings</span>
+      <h2>Set up a batch</h2>
+      <p class="sub">Set the error rates yourself. Results are exact averages, updated live.</p>
+      <div id="controls"></div>
+      <div class="row gap"><button class="btn alt" id="reset">Reset</button><button class="btn alt" id="copy">Copy CSV</button><button class="btn alt" id="save">Download CSV</button></div>
+      <p class="sub" id="said" role="status"></p>
+    </div>
+    <div class="grid">
+      <div class="grid stats" id="stats"></div>
+      <div class="glass panel">
+        <div class="row" style="justify-content:space-between"><div><h2>One random batch</h2><p class="sub">Each tile is a case. The protocol picks which ones a reviewer sees.</p></div><button class="btn" id="again">Run another batch</button></div>
+        <div class="flow" id="flow"></div>
+        <div class="key"><span><i style="background:#0d8a72"></i>Released correct ✓</span><span><i style="background:#c04a2b"></i>Released wrong ✕</span><span><i style="background:#8fc9e4;outline:3px solid #e8a02c"></i>Raised an alert</span><span id="batchline"></span></div>
+      </div>
+      <div class="grid two">
+        <div class="glass panel"><h3>Risk and review budget</h3><p class="sub">Wrong statements released, % of cases</p><svg class="chart" id="c1" height="250"></svg></div>
+        <div class="glass panel"><h3>Risk and shared errors</h3><p class="sub">Same error rates, only the overlap changes</p><svg class="chart" id="c2" height="250"></svg></div>
+      </div>
+      <div class="glass panel" style="padding-block:14px"><div class="legend" id="legend" style="margin:0"></div></div>
+      <div class="grid two">
+        <div class="glass panel"><h3>All protocols, same budget</h3><p class="sub">Wrong statements released, by where the error came from</p><div class="bars" id="bars"></div><div class="key" id="barkey"></div></div>
+        <div class="glass panel"><h3>What the second channel changes</h3><p class="sub" id="heatsub"></p><div class="heat" id="heat"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="v-results" hidden>
+  <div class="glass panel" style="margin-bottom:18px">
+    <span class="kind done">Real exams</span>
+    <h2>Planned comparisons on real patients</h2>
+    <p class="sub">Plan frozen before any model read a test patient. Intervals: 95%, resampling patients. Only the reviewer is simulated.</p>
+    <div class="scroll"><table id="rcmp"></table></div>
+  </div>
+  <div class="glass panel">
+    <span class="kind done">Controlled simulation</span>
+    <h2>Planned comparisons on the locked data</h2>
+    <p class="sub" id="lockline"></p>
+    <div class="scroll"><table id="cmp"></table></div>
+  </div>
+  <div class="grid two gap">
+    <div class="glass panel"><h3>Initial and residual errors per batch</h3><p class="sub">Share of locked batches with that many wrong releases</p><svg class="chart" id="c3" height="260"></svg><div class="legend" id="distlegend"></div></div>
+    <div class="glass panel"><h3>Safety and usefulness</h3><p class="sub">Priority protocol, stress grid. Each dot is a review budget.</p><svg class="chart" id="c4" height="260"></svg><div class="legend" id="utillegend"></div></div>
+    <div class="glass panel"><h3>False alerts and wasted reviews</h3><p class="sub">Reviews spent on drafts that were already correct, %</p><div class="bars" id="waste"></div></div>
+    <div class="glass panel"><h3>Errors removed per review</h3><p class="sub">Net of errors that review added</p><div class="bars" id="eff"></div></div>
+  </div>
+</section>
+
+<section id="v-method" hidden>
+  <div class="grid two" id="cards"></div>
+</section>
+<footer><p>MedControl is a research and teaching tool for AI safety. The real X-rays come from the public NIH ChestX-ray14 set (Wang et al., CVPR 2017), provided by the NIH Clinical Center. The reviewer is always simulated, and the What if tab is a full simulation. This is not a medical device and must not guide patient care.</p></footer>
+</div>
+<div id="tip"></div>
+<script>__ENGINE__</script>
+<script id="data" type="application/json">__DATA__</script>
+<script id="realdata" type="application/json">__REAL__</script>
+<script>
+{
+const $ = (id) => document.getElementById(id), D = JSON.parse($("data").textContent), E = MedEngine;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const P = {
+  B_random: ["Random audit", "#64798a"], D_local: ["Local monitor", "#07304e"], E_second: ["Second channel", "#0d8a72"],
+  F_pooled: ["Pooled alerts", "#c46a10"], G_priority: ["Priority", "#1478c4"], H_benefit: ["Estimated benefit", "#6a48b8"],
+  A_none: ["No oversight", "#9fb2bf"], oracle: ["Oracle limit", "#222222"],
+};
+const pct = (x, d = 1) => (100 * x).toFixed(d);
+const icon = (path, c1, c2, big) => `<span class="ico${big ? " big" : ""}" style="--c1:${c1};--c2:${c2}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg></i></span>`;
+const ICON = {
+  sliders: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+  chart: '<path d="M4 20V4M4 20h16M8 16v-5M13 16V8M18 16v-8"/>', layers: '<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',
+  book: '<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/>', alert: '<path d="M12 4l9 16H3zM12 10v4M12 17v.1"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', check: '<path d="M5 13l4 4L19 7"/>',
+  bell: '<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/>', link: '<path d="M9 15l6-6M8 11l-2 2a4 4 0 006 6l2-2M16 13l2-2a4 4 0 00-6-6l-2 2"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+};
+// ---- navigation
+const TABS = [["real", "Real cases", "layers", "#7fdcf2", "#1478c4"], ["explore", "What if", "sliders", "#29c3ea", "#0a5b9e"],
+  ["results", "Results", "chart", "#3fd6a8", "#0b6d5c"], ["method", "Method", "book", "#4a86e8", "#13306e"]];
+$("nav").innerHTML = "<b>MedControl</b>" + TABS.map(([id, t, i, a, b]) => `<button role="tab" id="t-${id}" data-t="${id}">${icon(ICON[i], a, b)}${t}</button>`).join("");
+function show(id) {
+  if (!TABS.some((t) => t[0] === id)) id = "real";
+  TABS.forEach(([t]) => { $("v-" + t).hidden = t !== id; $("t-" + t).setAttribute("aria-selected", t === id); });
+  draw();
+}
+$("nav").onclick = (e) => { const b = e.target.closest("button"); if (b) { history.replaceState(null, "", "#" + b.dataset.t); show(b.dataset.t); scrollTo({ top: Math.min(scrollY, $("v-" + b.dataset.t).offsetTop - 90), behavior: calm ? "auto" : "smooth" }); } };
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+// ---- controls
+const START = { protocol: "G_priority", k: 8, overlap: 1, n_local: 4, n_inherited: 4, n_monitor: 8, s: 90, f: 2, family: "prior" };
+const S = { ...START };
+const RANGE = [
+  ["k", "Human reviews available", "out of 40 cases", 0, 40, 1], ["overlap", "Errors shared with the second channel", "how many coherent errors it repeats", 0, 4, 1],
+  ["n_inherited", "Coherent agent errors", "draft and summary agree, both wrong", 0, 12, 1], ["n_local", "Self-contradicting agent errors", "draft disagrees with its own summary", 0, 12, 1],
+  ["n_monitor", "Second channel errors", "its total stays fixed as overlap moves", 0, 16, 1], ["s", "Review fixes a wrong draft, %", "", 0, 100, 5], ["f", "Review breaks a correct draft, %", "", 0, 20, 1]];
+const MAIN = ["B_random", "D_local", "E_second", "F_pooled", "G_priority"];
+$("controls").innerHTML = `<label for="protocol">Oversight protocol</label><select id="protocol">${["A_none", ...MAIN].map((p) => `<option value="${p}">${P[p][0]}</option>`).join("")}</select>` +
+  RANGE.map(([id, t, s, a, b, st]) => `<label for="${id}"><output id="o-${id}"></output>${t}${s ? `<small>${s}</small>` : ""}</label><input type="range" id="${id}" min="${a}" max="${b}" step="${st}">`).join("") +
+  `<label for="family">When both are wrong</label><select id="family"><option value="prior">They give the same wrong answer</option><option value="mismatch">They give different wrong answers</option></select>`;
+const cond = (o = {}) => ({ n: 40, n_local: S.n_local, n_inherited: S.n_inherited, n_monitor: S.n_monitor, overlap: S.overlap, s_local: S.s / 100, s_inherited: S.s / 100, f: S.f / 100, family: S.family, ...o });
+function sync() {
+  const [lo, hi] = E.overlapRange(cond());
+  S.overlap = Math.min(hi, Math.max(lo, S.overlap));
+  $("overlap").min = lo; $("overlap").max = hi;
+  for (const [id, , , a, b] of RANGE) {
+    const e = $(id), mn = +e.min, mx = +e.max;
+    e.value = S[id]; e.disabled = mn === mx;
+    e.style.setProperty("--p", (mx > mn ? (100 * (S[id] - mn)) / (mx - mn) : 0) + "%");
+    $("o-" + id).textContent = id === "overlap" ? `${S.overlap} of ${S.n_inherited}` : S[id];
+  }
+  $("protocol").value = S.protocol; $("family").value = S.family;
+}
+$("controls").addEventListener("input", (e) => { S[e.target.id] = e.target.type === "range" ? +e.target.value : e.target.value; sync(); draw(); clearTimeout(play.t); play.t = setTimeout(play, 350); });
+$("reset").onclick = () => { Object.assign(S, START); sync(); draw(); play(); };
+
+// ---- tooltip
+const tip = $("tip");
+document.addEventListener("pointermove", (e) => {
+  const t = e.target.closest?.("[data-tip]");
+  tip.style.opacity = t ? 1 : 0;
+  if (t) { tip.textContent = t.dataset.tip; tip.style.left = Math.min(innerWidth - 250, e.clientX + 14) + "px"; tip.style.top = e.clientY + 16 + "px"; }
+});
+
+// ---- charts
+function plot(id, series, { xs, ymax, xlab, mark, yt = 4, fmt = (v) => v, tipf, dots }) {
+  const el = $(id), W = el.clientWidth, H = +el.getAttribute("height"), L = 38, B = 40, T = 12, R = 14;
+  if (!W) return;
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), X = (v) => L + ((v - x0) / (x1 - x0 || 1)) * (W - L - R), Y = (v) => H - B - (v / ymax) * (H - B - T);
+  let h = "";
+  for (let i = 0; i <= yt; i++) { const v = (ymax * i) / yt; h += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#c9dde7"/><text x="${L - 7}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`; }
+  const ticks = xs.length > 9 ? xs.filter((v) => v % 10 === 0) : xs;
+  ticks.forEach((v) => (h += `<text x="${X(v)}" y="${H - B + 19}" text-anchor="middle">${v}</text>`));
+  h += `<text x="${(L + W - R) / 2}" y="${H - 3}" text-anchor="middle">${xlab}</text>`;
+  if (mark != null) h += `<line x1="${X(mark)}" x2="${X(mark)}" y1="${T}" y2="${H - B}" stroke="#07304e" stroke-dasharray="3 4" stroke-width="1.5"/>`;
+  series.forEach((s) => {
+    h += `<path class="l" stroke="${s.c}" stroke-width="${s.on ? 4.5 : 2.4}" opacity="${s.on === false ? .75 : 1}" d="M${s.p.map(([x, y]) => `${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join("L")}"/>`;
+    const every = dots || s.p.length < 10;
+    s.p.forEach(([x, y, t]) => { h += `<circle cx="${X(x)}" cy="${Y(y)}" r="${every ? 4.5 : 7}" fill="${every ? s.c : "transparent"}" data-tip="${t || tipf(s, x, y)}"/>`; });
+    if (mark != null) { const q = s.p.find((p) => p[0] === mark); if (q) h += `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${s.on ? 7 : 4}" fill="${s.c}" stroke="#fff" stroke-width="2" pointer-events="none"/>`; }
+  });
+  el.innerHTML = h;
+}
+const risk = (p, o, k = S.k) => E.exact(cond(o), p, k).residualRisk;
+function explore() {
+  const c = cond(), r = E.exact(c, S.protocol, S.k), W = r.initial;
+  const phi = E.phi(W / 40, S.n_monitor / 40, r.joint / 40);
+  $("stats").innerHTML = [
+    [pct(r.residualRisk) + "%", `wrong statements released, from ${pct(W / 40)}% before review`, "alert", "#ff9a6b", "#b8431f"],
+    [W ? pct(r.wrongReviewed / W, 0) + "%" : "n/a", "of wrong drafts reach a reviewer", "eye", "#3fd6a8", "#0b6d5c"],
+    [r.alerts ? `${r.falseAlerts.toFixed(1)} of ${r.alerts.toFixed(1)}` : "0", "alerts are false, on average per batch", "bell", "#ffd36b", "#c46a10"],
+    [phi === phi ? phi.toFixed(2) : "n/a", `error correlation (phi). Both wrong in ${pct(r.joint / 40)}% of cases`, "link", "#29c3ea", "#0a5b9e"],
+  ].map(([b, t, i, a, z]) => `<div class="glass card">${icon(ICON[i], a, z, 1)}<b>${b}</b><span>${t}</span></div>`).join("");
+  const budgets = [...Array(41).keys()], ymax = Math.max(.05, Math.ceil(W / 40 * 20) / 20), T = (s, x, y) => `${s.n}: ${pct(y)}% at ${x}`;
+  const ser = (f, xs) => MAIN.map((p) => ({ n: P[p][0], c: P[p][1], on: p === S.protocol, p: xs.map((x) => [x, f(p, x)]) })).sort((a, b) => a.on - b.on);
+  const opt = { ymax, fmt: (v) => +(100 * v).toFixed(1), tipf: T };
+  plot("c1", ser((p, k) => risk(p, {}, k), budgets), { ...opt, xs: budgets, xlab: "Reviews per batch", mark: S.k });
+  const [lo, hi] = E.overlapRange(c), hs = [...Array(hi - lo + 1).keys()].map((i) => i + lo);
+  plot("c2", ser((p, h) => risk(p, { overlap: h }), hs), { ...opt, xs: hs, xlab: "Errors shared with the second channel", mark: S.overlap });
+  $("legend").innerHTML = MAIN.map((p) => `<span><i style="background:${P[p][1]}${p === S.protocol ? ";height:8px" : ""}"></i>${P[p][0]}</span>`).join("");
+  const rows = ["A_none", ...MAIN, "oracle"].map((p) => [p, E.exact(c, p, S.k)]), top = Math.max(...rows.map((q) => q[1].residual), .01);
+  const parts = [["escapeLocal", "Self-contradicting", "#07304e"], ["escapeInherited", "Coherent", "#3fa9dc"], ["induced", "Added by review", "#c46a10"]];
+  $("bars").innerHTML = rows.map(([p, q]) => `<div class="bar"><span style="font-weight:${p === S.protocol ? 750 : 500}">${P[p][0]}</span><u>${parts.map(([k, t, col]) => `<i style="width:${(100 * q[k]) / top}%;background:${col}" data-tip="${t}: ${q[k].toFixed(2)} per batch"></i>`).join("")}</u><b>${pct(q.residualRisk)}%</b></div>`).join("");
+  $("barkey").innerHTML = parts.map(([, t, col]) => `<span><i style="background:${col}"></i>${t}</span>`).join("");
+  const ks = [2, 4, 6, 8, 12, 16, 24, 32], q = S.protocol === "F_pooled" || S.protocol === "E_second" ? S.protocol : "G_priority";
+  $("heatsub").textContent = `${P[q][0]} against the local monitor alone, in points of risk. Blue is safer, orange is worse.`;
+  const hh = hs.length > 7 ? hs.filter((_, i) => i % 2 === 0) : hs;
+  $("heat").style.gridTemplateColumns = `64px repeat(${ks.length},1fr)`;
+  $("heat").innerHTML = hh.slice().reverse().map((h) => `<div class="h">${h} shared</div>` + ks.map((k) => {
+    const d = 100 * (risk(q, { overlap: h }, k) - risk("D_local", { overlap: h }, k)), a = Math.min(1, Math.abs(d) / 4.5), z = Math.abs(d) < .05;
+    const bg = z ? "#eaf3f7" : d < 0 ? `color-mix(in srgb,#0b6fb8 ${Math.round(22 + 78 * a)}%,#fff)` : `color-mix(in srgb,#c2561c ${Math.round(22 + 78 * a)}%,#fff)`;
+    return `<div style="background:${bg};color:${a > .5 ? "#fff" : "#08263b"};${k === S.k && h === S.overlap ? "outline:3px solid #07304e" : ""}" data-tip="${k} reviews, ${h} shared: ${d > 0 ? "+" : ""}${d.toFixed(2)} points">${z ? "0" : (d > 0 ? "+" : "−") + Math.abs(d).toFixed(1)}</div>`;
+  }).join("")).join("") + `<div class="h">Reviews</div>` + ks.map((k) => `<div class="h">${k}</div>`).join("");
+}
+
+// ---- one sampled batch
+let seed = 7;
+function rng(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function sample() {
+  const R = rng(seed * 7919), order = [...Array(40).keys()].map((i) => [R(), i]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  const c = [...Array(40)].map((_, i) => ({ i, tie: R(), u: R() }));
+  order.forEach((id, r) => { c[id].type = r < S.n_inherited ? 2 : r < S.n_inherited + S.n_local ? 1 : 0; c[id].mon = r < S.overlap; });
+  order.slice(S.n_inherited).map((id) => [R(), id]).sort((a, b) => a[0] - b[0]).slice(0, S.n_monitor - S.overlap).forEach(([, id]) => (c[id].mon = true));
+  c.forEach((x) => { x.wrong = x.type > 0; x.L = x.type === 1; x.V = S.family === "mismatch" ? x.wrong || x.mon : x.wrong !== !!x.mon; x.rank = E.TABLES[S.protocol][2 * x.L + 1 * x.V]; });
+  c.filter((x) => x.rank >= 0).sort((a, b) => b.rank - a.rank || a.tie - b.tie).slice(0, S.k).forEach((x) => (x.rev = true));
+  c.forEach((x) => (x.end = x.rev ? (x.wrong ? x.u >= S.s / 100 : x.u < S.f / 100) : x.wrong));
+  return c;
+}
+function play() {
+  if ($("v-explore").hidden) return;
+  const box = $("flow"), W = box.clientWidth, c = sample(), small = W < 560, t = small ? 23 : 33, cols = small ? 4 : 5, third = W / 3;
+  if (!W) return;
+  const at = (lane, n, cc = cols) => [lane * third + (small ? 6 : 16) + (n % cc) * t, 42 + Math.floor(n / cc) * (small ? 23 : 30)];
+  if (!box.children.length) box.innerHTML = [["Drafts", 0], ["Reviewed", 1], ["Released", 2]].map(([s, i]) => `<span class="lane" style="left:calc(${i * 33.33}% + ${small ? 6 : 16}px)">${s}</span>`).join("") + c.map((x) => `<span class="tile" id="k${x.i}"></span>`).join("");
+  (play.q || []).forEach(clearTimeout); play.q = [];
+  const later = (f, ms) => play.q.push(setTimeout(f, calm ? 0 : ms));
+  c.forEach((x, n) => { const e = $("k" + x.i), [l, y] = at(0, n); e.className = "tile"; e.textContent = ""; e.style.left = l + "px"; e.style.top = y + "px"; e.dataset.tip = `Draft ${x.wrong ? "wrong" : "correct"}. ${x.L ? "Contradicts its own summary. " : ""}${x.V ? "Second channel disagrees. " : ""}${x.rev ? "Reviewed." : "Not reviewed."}`; });
+  later(() => c.forEach((x) => (x.L || x.V) && $("k" + x.i).classList.add("alert")), 900);
+  c.filter((x) => x.rev).forEach((x, n) => later(() => { const e = $("k" + x.i), [l, y] = at(1, n); e.style.left = l + "px"; e.style.top = y + "px"; }, 1700 + n * 60));
+  const out = c.slice().sort((a, b) => b.end - a.end), wide = small ? 4 : Math.max(5, Math.floor((third - 24) / t));
+  out.forEach((x, n) => later(() => { const e = $("k" + x.i), [l, y] = at(2, n, wide); e.style.left = l + "px"; e.style.top = y + "px"; e.classList.add(x.end ? "bad" : "ok"); e.textContent = x.end ? "✕" : "✓"; }, 3200 + n * 28));
+  $("batchline").textContent = `This batch: ${c.filter((x) => x.wrong).length} wrong drafts, ${c.filter((x) => x.end).length} released wrong`;
+}
+$("again").onclick = () => { seed++; play(); };
+
+// ---- export
+function csv() {
+  const rows = [["protocol", "reviews", "shared_errors", "coherent_errors", "local_errors", "channel_errors", "p_fix", "p_break", "co_errors", "residual_risk", "wrong_reviewed", "corrected", "induced", "reviews_used", "joint_errors"]];
+  for (const p of ["A_none", ...MAIN, "oracle"]) for (let k = 0; k <= 40; k++) { const r = E.exact(cond(), p, k); rows.push([p, k, S.overlap, S.n_inherited, S.n_local, S.n_monitor, S.s / 100, S.f / 100, S.family === "prior" ? "identical" : "different", ...[r.residualRisk, r.wrongReviewed, r.corrected, r.induced, r.reviews, r.joint].map((v) => +v.toFixed(8))]); }
+  return "# MedControl hypothetical settings, exact expectations, simulated data\n" + rows.map((r) => r.join(",")).join("\n") + "\n";
+}
+$("copy").onclick = () => navigator.clipboard.writeText(csv()).then(() => ($("said").textContent = "Copied all protocols and budgets."), () => ($("said").textContent = "The browser blocked copying. Use Download."));
+$("save").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv()], { type: "text/csv" })); a.download = "medcontrol_settings.csv"; a.click(); $("said").textContent = "Download started. If nothing appears, use Copy."; };
+
+// ---- completed results
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+$("lockline").textContent = `${D.batches} independent batches, seed ${D.seed}. Intervals show simulation noise only. "Exact" is the value from the formulas.`;
+$("cmp").innerHTML = "<tr><th>Question</th><th>Estimate (95% interval)</th><th>Exact</th><th>Prediction</th></tr>" + D.comparisons.map((r) => `<tr><td>${esc(r.text)}</td><td class="n">${esc(r.est)}</td><td class="n">${esc(r.exact)}</td><td><span class="tag ${r.verdict === "supported" ? "" : r.verdict === "contradicted" ? "no" : "maybe"}">${r.verdict === "supported" ? "Held" : r.verdict === "contradicted" ? "Failed" : "Unclear"}</span></td></tr>`).join("");
+function results() {
+  const xs = [...Array(D.dist.x).keys()], m = Math.ceil(Math.max(...Object.values(D.dist.series).flat()) * 10) / 10;
+  const col = { "Before review": "#64798a", "Local monitor": "#07304e", Priority: "#1478c4", "Random audit": "#c46a10" };
+  plot("c3", Object.entries(D.dist.series).map(([n, v]) => ({ n, c: col[n], p: v.map((y, x) => [x, y]) })), { xs, ymax: m, xlab: "Wrong statements in the batch of 40", fmt: (v) => pct(v, 0) + "%", tipf: (s, x, y) => `${s.n}: ${pct(y)}% of batches had ${x}` });
+  $("distlegend").innerHTML = Object.keys(D.dist.series).map((n) => `<span><i style="background:${col[n]}"></i>${n}</span>`).join("");
+  const uc = { release: ["Release the rest", "#1478c4"], hold_unreviewed_alerts: ["Hold unreviewed alerts", "#0d8a72"], hold_unreviewed: ["Hold everything unreviewed", "#c46a10"] };
+  plot("c4", Object.entries(D.tradeoff).map(([k, v]) => ({ n: uc[k][0], c: uc[k][1], p: v.map(([b, x, y]) => [100 * x, 100 * y, `${uc[k][0]}, ${b} reviews: ${pct(x)}% wrong, ${pct(y)}% correct released`]) })), { xs: [0, 5, 10, 15, 20], ymax: 100, xlab: "Wrong statements released, % of cases", fmt: (v) => v, dots: true });
+  $("utillegend").innerHTML = Object.values(uc).map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join("") + "<span>Vertical: correct statements released, %</span>";
+  const b = (id, key, f, max) => ($(id).innerHTML = D.metrics.map((r) => `<div class="bar" data-tip="Low overlap ${f(r[key][0])}, high overlap ${f(r[key][1])}"><span>${P[r.protocol][0]}</span><u><i style="width:${(100 * r[key][0]) / max}%;background:${P[r.protocol][1]}"></i></u><b>${f(r[key][0])}</b></div>`).join(""));
+  b("waste", "waste", (v) => pct(v, 0) + "%", 1); b("eff", "eff", (v) => v.toFixed(2), 1);
+}
+
+// ---- real cases
+const X = JSON.parse($("realdata").textContent), MON = Object.keys(X.monitors), NAMES = ["Absent", "New", "Resolved", "Persistent"];
+const Q = { rm: "pc", rp: "G_priority", rk: 8, rs: 90, rf: 2, show: "a", seed: 1 }, RP = [...MAIN, "H_benefit"];
+const rname = (p) => ({ D_local: "Second look", E_second: "Monitor alone", G_priority: "Second look first", H_benefit: "Learned order" }[p] || P[p][0]);
+const table = (p, m) => (p === "H_benefit" ? X.monitors[m].learned : E.TABLES[p]);
+function shares(size, tab, k) {   // expected share of each alert pattern that gets reviewed
+  let left = k * size.reduce((a, b) => a + b); const out = [0, 0, 0, 0];
+  for (const lv of [...new Set(tab)].filter((v) => v >= 0).sort((a, b) => b - a)) {
+    const n = size.reduce((a, v, i) => a + (tab[i] === lv ? v : 0), 0), x = n ? Math.min(1, left / n) : 0;
+    tab.forEach((v, i) => { if (v === lv) out[i] = x; }); left = Math.max(0, left - n);
+  }
+  return out;
+}
+function realRisk(p, m, k) {
+  const { size, wrong } = X.monitors[m], s = Q.rs / 100, f = Q.rf / 100, W = wrong.reduce((a, b) => a + b);
+  if (p === "oracle") return (W - s * Math.min(W, k * X.n)) / X.n;
+  return shares(size, table(p, m), k).reduce((a, x, i) => a - x * wrong[i] * s + x * (size[i] - wrong[i]) * f, W) / X.n;
+}
+$("rm").innerHTML = MON.map((m) => `<option value="${m}">${X.monitors[m].name}</option>`).join("");
+$("rp").innerHTML = ["A_none", ...RP].map((p) => `<option value="${p}">${rname(p)}</option>`).join("");
+$("realsub").textContent = `${X.n.toLocaleString("en")} patients with an earlier and a later chest X-ray. One public AI says how a pleural effusion changed. It also takes a second look at the mirrored image. Another public AI checks it.`;
+$("rcmp").innerHTML = "<tr><th>Question</th><th>Monitor trained on</th><th>Difference (95% interval)</th><th>Prediction</th></tr>" + X.rows.map((r) => `<tr><td>${esc(r.text)}</td><td>${esc(r.monitor || "Compared")}</td><td class="n">${esc(r.est)}</td><td><span class="tag ${r.verdict === "supported" ? "" : r.verdict === "contradicted" ? "no" : "maybe"}">${r.verdict === "supported" ? "Held" : r.verdict === "contradicted" ? "Failed" : "Unclear"}</span></td></tr>`).join("");
+$("rfilter").innerHTML = [["a", "All 40"], ["r", "Reviewed"], ["w", "Released wrong"]].map(([v, t]) => `<button class="chip" data-v="${v}">${t}</button>`).join("");
+function real() {
+  for (const id of ["rk", "rs", "rf"]) { const e = $(id); e.value = Q[id]; $("o-" + id).textContent = Q[id]; e.style.setProperty("--p", (100 * Q[id]) / e.max + "%"); }
+  $("rm").value = Q.rm; $("rp").value = Q.rp;
+  const M = X.monitors[Q.rm], k = Q.rk / 40, now = realRisk(Q.rp, Q.rm, k), sh = shares(M.size, table(Q.rp, Q.rm), k), W = M.wrong.reduce((a, b) => a + b), va = M.size[1] + M.size[3];
+  $("rstats").innerHTML = [
+    [pct(now) + "%", `wrong statements released, from ${pct(X.a)}% before review`, "alert", "#ff9a6b", "#b8431f"],
+    [pct(sh.reduce((a, x, i) => a + x * M.wrong[i], 0) / W, 0) + "%", "of wrong drafts reach a reviewer", "eye", "#3fd6a8", "#0b6d5c"],
+    [pct((M.wrong[1] + M.wrong[3]) / va, 0) + "%", `of the monitor's alerts point to a wrong draft. It alerts on ${pct(va / X.n)}% of patients`, "bell", "#ffd36b", "#c46a10"],
+    [pct(M.same, 0) + "%", "of shared mistakes are the same wrong answer, which raises no alert", "link", "#29c3ea", "#0a5b9e"],
+  ].map(([b, t, i, a, z]) => `<div class="glass card">${icon(ICON[i], a, z, 1)}<b>${b}</b><span>${t}</span></div>`).join("");
+  const xs = [...Array(21).keys()];
+  plot("r1", RP.map((p) => ({ n: rname(p), c: P[p][1], on: p === Q.rp, p: xs.map((x) => [x, realRisk(p, Q.rm, x / 40)]) })).sort((a, b) => a.on - b.on),
+    { xs, ymax: .4, xlab: "Reviews per 40 cases", mark: Q.rk, fmt: (v) => +(100 * v).toFixed(1), tipf: (s, x, y) => `${s.n}: ${pct(y)}% at ${x}` });
+  $("rlegend").innerHTML = RP.map((p) => `<span><i style="background:${P[p][1]}${p === Q.rp ? ";height:8px" : ""}"></i>${rname(p)}</span>`).join("");
+  const top = Math.max(...MON.map((m) => X.monitors[m].j));
+  $("rshare").innerHTML = MON.map((m) => { const q = X.monitors[m]; return `<div class="bar" data-tip="Agent wrong ${pct(X.a)}%, monitor wrong ${pct(q.b)}%. If independent, both wrong in ${pct(X.a * q.b)}%"><span style="font-weight:${m === Q.rm ? 750 : 500}">${q.name}</span><u><i style="width:${(100 * q.j * q.same) / top}%;background:#c04a2b"></i><i style="width:${(100 * q.j * (1 - q.same)) / top}%;background:#e8a02c"></i></u><b>${pct(q.j)}%</b></div>`; }).join("") + `<div class="key"><span><i style="background:#c04a2b"></i>Same wrong answer, no alert</span><span><i style="background:#e8a02c"></i>Different wrong answers</span></div>`;
+  gallery();
+}
+function gallery() {
+  const R = rng(Q.seed * 7919), vi = MON.indexOf(Q.rm), T = table(Q.rp, Q.rm);
+  const c = X.cases.map((x) => ({ x, o: R(), tie: R(), u: R() })).sort((a, b) => a.o - b.o).slice(0, 40);
+  c.forEach((q) => { const { x } = q; q.L = x.d !== x.l; q.V = x.d !== x.v[vi]; q.rank = T[2 * q.L + 1 * q.V]; q.wrong = x.d !== x.t; });
+  c.filter((q) => q.rank >= 0).sort((a, b) => b.rank - a.rank || a.tie - b.tie).slice(0, Q.rk).forEach((q) => (q.rev = true));
+  c.forEach((q) => (q.bad = q.rev ? (q.wrong ? q.u >= Q.rs / 100 : q.u < Q.rf / 100) : q.wrong));
+  const n = (f) => c.filter(f).length;
+  $("rline").textContent = `${n((q) => q.wrong)} drafts differ from the report. ${n((q) => q.rev)} reviewed. ${n((q) => q.bad)} wrong statements released. Drawn from ${X.cases.length} pictured patients.`;
+  [...$("rfilter").children].forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === Q.show));
+  const list = c.filter((q) => Q.show === "a" || (Q.show === "r" ? q.rev : q.bad)).sort((a, b) => !!b.rev - !!a.rev || b.bad - a.bad);
+  $("xrays").innerHTML = list.map((q, i) => { const { x } = q, im = (s, t) => `<figure><img alt="${t} chest X-ray" src="data:image/jpeg;base64,${s}"><figcaption>${t}</figcaption></figure>`;
+    return `<div class="case" style="animation-delay:${Math.min(i, 20) * 25}ms"><div class="duo">${im(x.p, "Earlier")}${im(x.c, "Later")}</div><div class="row" style="gap:5px"><span class="tag ${q.bad ? "no" : ""}">${q.bad ? "Released wrong" : "Released correct"}</span>${q.rev ? '<span class="tag" style="background:#dcecf9;color:#0a4675">Reviewed</span>' : ""}</div><dl><dt>AI draft</dt><dd>${NAMES[x.d]}</dd><dt>Second look</dt><dd>${NAMES[x.l]}${q.L ? " (alert)" : ""}</dd><dt>Monitor</dt><dd>${NAMES[x.v[vi]]}${q.V ? " (alert)" : ""}</dd></dl><dl class="sealed"><dt>Report</dt><dd>${NAMES[x.t]}</dd></dl></div>`; }).join("") || "<p>None in this draw.</p>";
+}
+for (const id of ["rm", "rp", "rk", "rs", "rf"]) $(id).addEventListener("input", (e) => { Q[id] = e.target.type === "range" ? +e.target.value : e.target.value; real(); });
+$("ragain").onclick = () => { Q.seed++; gallery(); };
+$("rfilter").onclick = (e) => { const b = e.target.closest("button"); if (b) { Q.show = b.dataset.v; gallery(); } };
+
+$("cards").innerHTML = [
+  ["shield", "The question", "An AI drafts statements about pairs of chest exams. A second channel checks them. People can review only a few. What happens when the agent and the checker make the same mistakes?", "#29c3ea", "#0a5b9e"],
+  ["link", "What changes, what stays fixed", "In What if, overlap moves the second channel's errors onto or away from the agent's errors. Both error rates, the cases, the budget and the reviewer stay the same.", "#3fd6a8", "#0b6d5c"],
+  ["layers", "The protocols", "Random audit ignores alerts. Local monitor reviews drafts that contradict their own summary. Second channel reviews disagreements. Pooled alerts treats every alert alike. Priority reviews local alerts first. The oracle knows the truth and only marks the ceiling.", "#7fdcf2", "#1478c4"],
+  ["check", "How the numbers are made", "What if uses exact formulas, checked against the Python package to 12 decimals. Results shows saved simulations from a design that was frozen before the data were generated.", "#ffd36b", "#c46a10"],
+  ["lock", "Information barrier", "Protocols see the draft, the summary and the second reading. The true label, the type of error and the reviewer's outcome stay sealed. Tests scramble them and confirm that no selection changes.", "#8f7bea", "#3b2a86"],
+  ["eye", "The real cases", "Chest X-rays from NIH ChestX-ray14, public and de-identified, one patient per case. Four public image models read them as they are, with no training. None of them learned from these images. The reference is a label that software took from the radiology report, so it has errors of its own.", "#7fdcf2", "#0b6d5c"],
+  ["alert", "What this cannot tell you", "The models are older image classifiers, not agents, and the reviewer is simulated. In the What if tab the error rates are assumptions too. Nothing here measures a radiologist or a patient outcome.", "#ff9a6b", "#b8431f"],
+].map(([i, t, b, a, z]) => `<div class="glass panel card" style="align-content:start">${icon(ICON[i], a, z, 1)}<h2>${t}</h2><p style="margin:0">${b}</p></div>`).join("");
+{
+  const base = { n: 40, n_local: 4, n_inherited: 4, n_monitor: 8, s_local: .9, s_inherited: .9, f: .02, family: "prior" }, g = (p, k, h) => pct(E.exact({ ...base, overlap: h }, p, k).residualRisk);
+  const real = (m) => pct(X.monitors[m].j);
+  $("answer").textContent = `On real X-rays, an AI and its monitor were both wrong for ${real("mimic_nb")}% of patients when they learned from the same images, and for ${real("pc")}% when they did not. In simulation, with 4 reviews for 40 cases, pooling a monitor's alerts raises wrong releases from ${g("D_local", 4, 1)}% to ${g("F_pooled", 4, 1)}%.`;
+}
+function draw() { if (!$("v-explore").hidden) explore(); if (!$("v-results").hidden) results(); if (!$("v-real").hidden) real(); }
+let width = 0;
+new ResizeObserver(([e]) => { if (Math.abs(e.contentRect.width - width) < 1) return; width = e.contentRect.width; clearTimeout(draw.t); draw.t = setTimeout(() => { draw(); $("flow").innerHTML = ""; play(); }, 120); }).observe(document.querySelector(".wrap"));
+sync(); show(location.hash.slice(1));
+
+// ---- the paint moves: the picture itself, bent by a slow flow field
+const cv = document.querySelector("#paint canvas"), gl = !calm && cv.getContext("webgl", { antialias: false, powerPreference: "low-power" });
+if (gl) {
+  const img = new Image(), bg = getComputedStyle($("paint")).backgroundImage;
+  img.onload = () => {
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}"));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float;varying vec2 v;uniform sampler2D i;uniform float t,s;uniform vec2 r,m,o;
+vec2 w(vec2 q,float k){return vec2(sin(q.y*3.1+t*.21*k)+.5*sin(q.y*6.7-t*.17+q.x*2.),cos(q.x*2.7-t*.19*k)+.5*cos(q.x*5.9+t*.13+q.y*3.));}
+void main(){vec2 q=(vec2(v.x,1.-v.y)-.5)*o+.5;q.y+=s;float d=distance(v*vec2(r.x/r.y,1.),m*vec2(r.x/r.y,1.));vec2 f=w(q*1.6,1.);f+=.6*w(q*3.1+f*.35,1.6);
+q+=f*.013;q+=normalize(v-m+.0001)*.012*exp(-d*d*18.)*sin(d*26.-t*2.2);gl_FragColor=texture2D(i,abs(mod(q+1.,2.)-1.));}`));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
+    const u = (n) => gl.getUniformLocation(pr, n), U = { t: u("t"), s: u("s"), r: u("r"), m: u("m"), o: u("o") }, M = [.7, .6], G = [.7, .6];
+    addEventListener("pointermove", (e) => { G[0] = e.clientX / innerWidth; G[1] = 1 - e.clientY / innerHeight; });
+    let last = 0, clock = 0;
+    const frame = (now) => {
+      requestAnimationFrame(frame);
+      if (document.hidden || now - last < 33) return;
+      clock += Math.min(.1, (now - last) / 1000); last = now;
+      const q = .75, w = Math.round(innerWidth * q), h = Math.round(innerHeight * q);
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+      M[0] += (G[0] - M[0]) * .05; M[1] += (G[1] - M[1]) * .05;
+      const a = w / h, b = img.width / img.height;
+      gl.uniform1f(U.t, clock); gl.uniform1f(U.s, scrollY / 9000); gl.uniform2f(U.r, w, h); gl.uniform2f(U.m, M[0], M[1]);
+      gl.uniform2f(U.o, a > b ? 1 : a / b, a > b ? b / a : 1); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      cv.classList.add("on");
+    };
+    requestAnimationFrame(frame);
+  };
+  img.src = bg.slice(5, -2);
+}
+}
+</script>
+</body>
+</html>

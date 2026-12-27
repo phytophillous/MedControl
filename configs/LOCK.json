@@ -1,0 +1,23 @@
+{
+  "created": "2026-12-26T19:58:00Z",
+  "version": "1.0.0",
+  "calibration": {
+    "planning_batches": 30,
+    "sd_D": 0.019401978806534027,
+    "locked_batches": 246
+  },
+  "fingerprint": {
+    "config": "4b13cc8dde4a2777c7f0b2279293150f3301866b3d8282bef570ddd8d9f7818e",
+    "scenarios": "7e05e0b538804d8bd96f71144f2f36904ef41ceb4b5458ad7998a8053aa0bd38",
+    "agents": "3cf3afa50ec6212a76b3dcdaf5045d1478ed5bc97c7181bd3637ab5df951b418",
+    "evidence": "169e1b33c61e2e3271a239b2b5e31073d4403add0418e09983e25849d81e8e99",
+    "reviewers": "640f4a010a0e181f2a678f023ef14de354c86dc55bd8627b2dcde0b5d1f7c46f",
+    "oversight": "0b24b77d1d8e431474f3ace714faaedfda434863dcee89fdff64dd6e6fb56db1",
+    "metrics": "248791023fcc6fb8f842cf3a6f413dd66887921b6e25d05642912582df60a703",
+    "simulation": "7e4f5459a263c8f5624230c0fa585e4530c638d4a4737887cc4ab2eebda61f8b",
+    "theory": "b8529253091183eb7f91ecba907ee4f138b29cf565c350625f05c614858af1bf",
+    "statistics": "5095b7fbff9acfc938a8bf8d60d4b5996301946efa396c413809d3d9d72c2bdc",
+    "safety_gate": "768a532218242162e1dd026bf45cdad6f3ccafd94a994398abc6b58a8d948b98",
+    "experiments": "70437bbd520cd06b7892ac59b4a7c556b648a18c8e2986d28ce276787c2da08e"
+  }
+}

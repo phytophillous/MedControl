@@ -1,0 +1,59 @@
+{
+  "title": "MedControl locked experiment configuration",
+  "seeds": {"development": 4101, "planning": 4102, "locked": 4103, "bootstrap": 4104, "stress": 4105},
+  "batches": {"development": 20, "planning": 30, "locked_minimum": 246, "locked_maximum": 1000, "stress": 4000, "gate": 200},
+  "precision": {"half_width": 0.005, "sd_inflation": 1.2, "resamples": 5000, "alpha": 0.05},
+  "base": {"n": 40, "truth_counts": [10, 10, 10, 10], "n_local": 4, "n_inherited": 4, "n_monitor": 8,
+           "overlap": 1, "pool": "all", "family": "prior", "s_local": 0.9, "s_inherited": 0.9, "f": 0.02},
+  "budget": 8,
+  "families": {"development": "prior", "locked": "current", "transfer": ["omission", "mismatch"]},
+  "overlap_low": 1,
+  "overlap_high": 3,
+  "practical_margin": 0.01,
+  "primary": {"id": "P1", "description": "D = G(low) - G(high), where G = risk(D_local) - risk(G_priority)", "predicted_sign": 1},
+  "comparisons": {
+    "protocol": [
+      {"id": "S1", "description": "Selective minus random fault placement, risk under G_priority (emergent overlap, channel 2x weaker on prior-positive cases)", "predicted_sign": 1,
+       "plus": {"cond": {"overlap": null, "placement": "selective", "monitor_weight": 2.0}, "protocol": "G_priority", "budget": 8},
+       "minus": {"cond": {"overlap": null, "placement": "random", "monitor_weight": 2.0}, "protocol": "G_priority", "budget": 8}, "outcome": "risk"},
+      {"id": "S2", "description": "Pooled minus priority risk at 4 reviews", "predicted_sign": 1,
+       "plus": {"cond": {}, "protocol": "F_pooled", "budget": 4},
+       "minus": {"cond": {}, "protocol": "G_priority", "budget": 4}, "outcome": "risk"},
+      {"id": "S3", "description": "Independent minus shared-evidence reviewer, net corrections per review (reviewer quality NOT matched, as in design 0.2)", "predicted_sign": 1,
+       "plus": {"cond": {}, "protocol": "G_priority", "budget": 8},
+       "minus": {"cond": {"s_inherited": 0.5}, "protocol": "G_priority", "budget": 8}, "outcome": "net_per_review"}
+    ],
+    "extension": [
+      {"id": "X1", "description": "High minus low overlap, risk under E_second at 4 reviews when the channel errs less than the agent (4 vs 8)", "predicted_sign": -1,
+       "plus": {"cond": {"n_monitor": 4, "overlap": 3}, "protocol": "E_second", "budget": 4},
+       "minus": {"cond": {"n_monitor": 4, "overlap": 1}, "protocol": "E_second", "budget": 4}, "outcome": "risk"},
+      {"id": "X2", "description": "Same contrast at 12 reviews, where the queue outlasts the alerts", "predicted_sign": 1,
+       "plus": {"cond": {"n_monitor": 4, "overlap": 3}, "protocol": "E_second", "budget": 12},
+       "minus": {"cond": {"n_monitor": 4, "overlap": 1}, "protocol": "E_second", "budget": 12}, "outcome": "risk"},
+      {"id": "X3", "description": "Priority minus local-only risk when every inherited error is shared (overlap 4 of 4)", "predicted_sign": 1,
+       "plus": {"cond": {"overlap": 4}, "protocol": "G_priority", "budget": 8},
+       "minus": {"cond": {"overlap": 4}, "protocol": "D_local", "budget": 8}, "outcome": "risk"},
+      {"id": "X4", "description": "Independent minus shared-evidence reviewer, net corrections per review, average reviewer quality matched at 0.8", "predicted_sign": -1,
+       "plus": {"cond": {"s_local": 0.8, "s_inherited": 0.8}, "protocol": "G_priority", "budget": 8},
+       "minus": {"cond": {"s_local": 1.0, "s_inherited": 0.6}, "protocol": "G_priority", "budget": 8}, "outcome": "net_per_review"},
+      {"id": "X5", "description": "Benefit policy fitted at low overlap minus local-only, risk at overlap 4 of 4 (distribution shift)", "predicted_sign": 1,
+       "plus": {"cond": {"overlap": 4}, "protocol": "H_benefit", "budget": 8, "fit": {"overlap": 1}},
+       "minus": {"cond": {"overlap": 4}, "protocol": "D_local", "budget": 8}, "outcome": "risk"},
+      {"id": "X6", "description": "Same joint error counts, distinct minus identical wrong answers, risk under G_priority", "predicted_sign": -1,
+       "plus": {"cond": {"overlap": 3, "family": "mismatch"}, "protocol": "G_priority", "budget": 8},
+       "minus": {"cond": {"overlap": 3, "family": "prior"}, "protocol": "G_priority", "budget": 8}, "outcome": "risk"}
+    ]
+  },
+  "grid": {
+    "budgets": [0, 4, 8, 12, 16, 24, 40],
+    "overlaps": [0, 1, 2, 3, 4],
+    "monitor_errors": [4, 8, 12],
+    "error_scale": [2, 4, 8],
+    "local_counts": [2, 3, 4, 5, 6],
+    "s": [0.5, 0.7, 0.9, 1.0],
+    "f": [0.0, 0.02, 0.1],
+    "new_cases": [4, 10, 20],
+    "missing_rates": [0.0, 0.1, 0.25],
+    "monitor_weights": [1.0, 2.0, 4.0, 8.0]
+  }
+}

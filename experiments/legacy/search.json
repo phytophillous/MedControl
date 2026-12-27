@@ -1,0 +1,446 @@
+{
+  "date": "2026-12-26 Asia/Tehran",
+  "interface": "web search, one query each, requested 4 results and 2800 token limit, links parsed from displayed headings, duplicates retained",
+  "queries": [
+    {
+      "id": 1,
+      "q": "AI control audit budget adaptive monitoring red team games AI control paper",
+      "urls": [
+        "https://www.aisi.gov.uk/research/async-control-stress-testing-asynchronous-control-measures-for-llm-agents",
+        "https://arxiv.org/abs/2504.05259",
+        "https://arxiv.org/abs/2512.13526",
+        "https://arxiv.org/abs/2409.07985"
+      ]
+    },
+    {
+      "id": 2,
+      "q": "medical AI agent control safety budget human oversight clinical agents audit benchmark radiology",
+      "urls": [
+        "https://arxiv.org/abs/2609.02095",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13715925/",
+        "https://www.mdpi.com/2078-2489/17/11/1082",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13349124/"
+      ]
+    },
+    {
+      "id": 3,
+      "q": "radiology report error detection ReXVal RadEval radiology error benchmark laterality prior comparison MICCAI",
+      "urls": [
+        "https://www.medrxiv.org/content/10.1101/2024.06.24.24309405v1.full",
+        "https://www.medrxiv.org/content/10.1101/2024.06.24.24309405v2.full",
+        "https://www.physionet.org/content/rexval-dataset/1.0.0/",
+        "https://arxiv.org/abs/2609.01470"
+      ]
+    },
+    {
+      "id": 4,
+      "q": "site:pubmed.ncbi.nlm.nih.gov MedAgentBench Stanford v1 v2",
+      "urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/41758153/",
+        "https://pubmed.ncbi.nlm.nih.gov/42932685/",
+        "https://pubmed.ncbi.nlm.nih.gov/42912826/",
+        "https://pubmed.ncbi.nlm.nih.gov/42995374/"
+      ]
+    },
+    {
+      "id": 5,
+      "q": "site:arxiv.org EchoBench medical sycophancy",
+      "urls": [
+        "https://arxiv.org/abs/2509.20146",
+        "https://arxiv.org/pdf/2508.19463#page=31",
+        "https://arxiv.org/pdf/2607.28646#page=12",
+        "https://arxiv.org/pdf/2509.24857#page=2"
+      ]
+    },
+    {
+      "id": 6,
+      "q": "site:proceedings.mlr.press AI control Greenblatt",
+      "urls": [
+        "https://proceedings.mlr.press/v235/greenblatt24a.html",
+        "https://proceedings.mlr.press/v290/benavoli25a.html",
+        "https://proceedings.mlr.press/v306/overman26b.html",
+        "https://proceedings.mlr.press/v216/carey23a/carey23a.pdf#page=1"
+      ]
+    },
+    {
+      "id": 7,
+      "q": "site:github.com ControlArena inspect UK AISI",
+      "urls": [
+        "https://github.com/UKGovernmentBEIS/control-arena/blob/main/README.md",
+        "https://github.com/rdupart/redwood-control-arena",
+        "https://github.com/UKGovernmentBEIS/control-arena",
+        "https://github.com/UKGovernmentBEIS/control-arena?ref=jacquesthibodeau.com"
+      ]
+    },
+    {
+      "id": 8,
+      "q": "site:proceedings.mlr.press learning to defer expert Mozannar",
+      "urls": [
+        "https://proceedings.mlr.press/v119/mozannar20b",
+        "https://proceedings.mlr.press/v119/mozannar20b.html?trk=article-ssr-frontend-pulse_little-text-block",
+        "https://proceedings.mlr.press/v119/mozannar20b/mozannar20b.pdf#page=1",
+        "https://proceedings.mlr.press/v119/mozannar20b/mozannar20b-supp.pdf#page=1"
+      ]
+    },
+    {
+      "id": 9,
+      "q": "site:pubmed.ncbi.nlm.nih.gov radiology automation bias erroneous AI mammography",
+      "urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/15354301/",
+        "https://pubmed.ncbi.nlm.nih.gov/42213113/",
+        "https://pubmed.ncbi.nlm.nih.gov/42446361/",
+        "https://pubmed.ncbi.nlm.nih.gov/39214982/"
+      ]
+    },
+    {
+      "id": 10,
+      "q": "radiology report error detection budget selective review radiologist uncertainty triage 2026",
+      "urls": [
+        "https://link.springer.com/article/10.1186/s41747-026-00804-0",
+        "https://www.sciencedirect.com/org/science/article/pii/S2291969426001638",
+        "https://pubmed.ncbi.nlm.nih.gov/42242823/",
+        "https://journals.sagepub.com/doi/10.1177/19714009251395719"
+      ]
+    },
+    {
+      "id": 11,
+      "q": "site:arxiv.org AI control games auditing budget trusted monitoring robustness policies",
+      "urls": [
+        "https://arxiv.org/pdf/2601.00360#page=10",
+        "https://arxiv.org/pdf/2602.19021#page=17",
+        "https://arxiv.org/pdf/2112.07773#page=2",
+        "https://arxiv.org/pdf/2512.00513#page=2"
+      ]
+    },
+    {
+      "id": 12,
+      "q": "site:arxiv.org MedHarnessBench agent evaluation",
+      "urls": [
+        "https://arxiv.org/abs/2610.15714",
+        "https://arxiv.org/pdf/2503.12434#page=18",
+        "https://arxiv.org/pdf/2606.15504#page=8",
+        "https://arxiv.org/pdf/2312.12806#page=3"
+      ]
+    },
+    {
+      "id": 13,
+      "q": "site:arxiv.org clinical agent safety benchmark healthcare agent safety MedSafe controls",
+      "urls": [
+        "https://arxiv.org/pdf/2504.17119#page=21",
+        "https://arxiv.org/pdf/2512.10195#page=7",
+        "https://arxiv.org/pdf/2508.17281#page=21",
+        "https://arxiv.org/pdf/2606.15504#page=3"
+      ]
+    },
+    {
+      "id": 14,
+      "q": "site:nature.com radiology report evaluation CheXbert RadGraph errors Yu",
+      "urls": [
+        "https://www.nature.com/articles/s41598-025-19669-1",
+        "https://www.nature.com/articles/s41467-025-58344-x",
+        "https://www.nature.com/articles/s41598-026-60948-2",
+        "https://www.nature.com/articles/s41551-022-00936-9"
+      ]
+    },
+    {
+      "id": 15,
+      "q": "site:aclanthology.org radiology error detection correction RaTEScore ReXErr",
+      "urls": [
+        "https://aclanthology.org/2024.emnlp-main.836/",
+        "https://aclanthology.org/2024.emnlp-main.836.pdf#page=1",
+        "https://aclanthology.org/people/chaoyi-wu/unverified/",
+        "https://aclanthology.org/2024.emnlp-main.836.pdf#page=2"
+      ]
+    },
+    {
+      "id": 16,
+      "q": "site:proceedings.neurips.cc reward hacking proxy goals misgeneralization",
+      "urls": [
+        "https://proceedings.neurips.cc/paper_files/paper/2025/file/590a0cc0306c1c63e2d66a51a407718f-Paper-Conference.pdf#page=1",
+        "https://proceedings.neurips.cc/paper_files/paper/2025/file/590a0cc0306c1c63e2d66a51a407718f-Paper-Conference.pdf#page=2",
+        "https://proceedings.neurips.cc/paper_files/paper/2025/hash/590a0cc0306c1c63e2d66a51a407718f-Abstract-Conference.html",
+        "https://proceedings.neurips.cc/paper_files/paper/2025/file/590a0cc0306c1c63e2d66a51a407718f-Paper-Conference.pdf#page=17"
+      ]
+    },
+    {
+      "id": 17,
+      "q": "site:openreview.net ICLR AI deceptive alignment scheming agent evaluation",
+      "urls": [
+        "https://openreview.net/pdf?id=It2Nwp7QSy#page=1",
+        "https://openreview.net/attachment?id=oCoUEjBzP0&name=pdf#page=23",
+        "https://openreview.net/pdf?id=RivNdiqduZ#page=2",
+        "https://openreview.net/pdf/b3a45910cf09203d0881fa899ce3a31cfdb81be2.pdf#page=29"
+      ]
+    },
+    {
+      "id": 18,
+      "q": "site:arxiv.org AI safety scalable oversight debate weak strong judges",
+      "urls": [
+        "https://arxiv.org/abs/2407.04622",
+        "https://arxiv.org/abs/2605.27483",
+        "https://arxiv.org/abs/2610.28539",
+        "https://arxiv.org/pdf/2407.04622#page=1"
+      ]
+    },
+    {
+      "id": 19,
+      "q": "site:pubmed.ncbi.nlm.nih.gov Dratsch automation bias mammography",
+      "urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/37129490/",
+        "https://pubmed.ncbi.nlm.nih.gov/42867281/",
+        "https://pubmed.ncbi.nlm.nih.gov/39545978/",
+        "https://pubmed.ncbi.nlm.nih.gov/15354301/"
+      ]
+    },
+    {
+      "id": 20,
+      "q": "site:arxiv.org AI control budget audit allocation adaptive attacks monitoring protocols game theory",
+      "urls": [
+        "https://arxiv.org/abs/2511.02997",
+        "https://arxiv.org/abs/2606.06529",
+        "https://arxiv.org/abs/2611.30583",
+        "https://arxiv.org/abs/2512.13526"
+      ]
+    },
+    {
+      "id": 21,
+      "q": "site:arxiv.org radiology agent safety benchmark RadAgentBench workflow",
+      "urls": [
+        "https://arxiv.org/abs/2412.09529",
+        "https://arxiv.org/pdf/2510.17004#page=57",
+        "https://arxiv.org/pdf/2510.17004#page=3",
+        "https://arxiv.org/pdf/2606.15504#page=3"
+      ]
+    },
+    {
+      "id": 22,
+      "q": "site:arxiv.org clinical agent oversight budget deferral healthcare human review budget",
+      "urls": [
+        "https://arxiv.org/pdf/2610.08815#page=15",
+        "https://arxiv.org/pdf/2601.00360#page=9",
+        "https://arxiv.org/pdf/2504.19179#page=36",
+        "https://arxiv.org/pdf/2511.16055#page=34"
+      ]
+    },
+    {
+      "id": 23,
+      "q": "site:arxiv.org budget constrained learning to defer expert capacity constraints",
+      "urls": [
+        "https://arxiv.org/abs/2403.06906",
+        "https://arxiv.org/abs/2610.15128",
+        "https://arxiv.org/abs/2510.26706",
+        "https://arxiv.org/abs/2603.14324"
+      ]
+    },
+    {
+      "id": 24,
+      "q": "site:arxiv.org AI control games auditing trusted monitoring audit budget subversion game theory AI control games",
+      "urls": [
+        "https://arxiv.org/abs/2409.07985",
+        "https://arxiv.org/pdf/2601.00360#page=10",
+        "https://arxiv.org/pdf/1412.0129#page=2",
+        "https://arxiv.org/pdf/2601.00360#page=11"
+      ]
+    },
+    {
+      "id": 25,
+      "q": "site:arxiv.org goal misgeneralization examples deepmind",
+      "urls": [
+        "https://arxiv.org/abs/2105.14111",
+        "https://arxiv.org/abs/2210.01790",
+        "https://arxiv.org/abs/2610.19731",
+        "https://arxiv.org/abs/2410.21052"
+      ]
+    },
+    {
+      "id": 26,
+      "q": "site:arxiv.org frontier models in context scheming",
+      "urls": [
+        "https://arxiv.org/abs/2412.04984",
+        "https://arxiv.org/abs/2505.01420",
+        "https://arxiv.org/pdf/2606.28863#page=12",
+        "https://arxiv.org/pdf/2606.28863#page=3"
+      ]
+    },
+    {
+      "id": 27,
+      "q": "site:physionet.org radiology ReXVal Yu 2023 errors",
+      "urls": [
+        "https://physionet.org/content/rexval-dataset/1.0.0/",
+        "https://www.physionet.org/content/?page=4&topic=mimic-cxr",
+        "https://physionet.org/content/?page=4&topic=mimic-cxr",
+        "https://www.physionet.org/content/?topic=radiology"
+      ]
+    },
+    {
+      "id": 28,
+      "q": "site:papers.miccai.org radiology report error detection",
+      "urls": [
+        "https://papers.miccai.org/miccai-2024/paper/3261_paper.pdf#page=4",
+        "https://papers.miccai.org/miccai-2025/paper/3526_paper.pdf#page=3",
+        "https://papers.miccai.org/miccai-2025/paper/3526_paper.pdf#page=1",
+        "https://papers.miccai.org/miccai-2026-sat/paper/CREATE_019.pdf#page=2"
+      ]
+    },
+    {
+      "id": 29,
+      "q": "site:nature.com npj digital medicine clinical LLM agents safety evaluation medical errors nature medicine",
+      "urls": [
+        "https://www.nature.com/articles/s41746-025-02277-8",
+        "https://www.nature.com/articles/s41746-026-03457-w",
+        "https://www.nature.com/articles/s41746-026-02674-7",
+        "https://www.nature.com/articles/s41746-026-03098-z"
+      ]
+    },
+    {
+      "id": 30,
+      "q": "site:thelancet.com digital health AI radiology human oversight uncertainty",
+      "urls": [
+        "https://www.thelancet.com/action/showPdf?pii=S2589537025001841#page=9",
+        "https://www.thelancet.com/article/S2589750023000900/pdf#page=1",
+        "https://www.thelancet.com/pdfs/journals/landig/PIIS2589-7500%2825%2900099-8.pdf#page=8",
+        "https://www.thelancet.com/article/S2589750023000900/pdf#page=2"
+      ]
+    },
+    {
+      "id": 31,
+      "q": "site:sciencedirect.com medical image analysis uncertainty referral failure detection segmentation",
+      "urls": [
+        "https://www.sciencedirect.com/science/article/pii/S1361841526003609",
+        "https://www.sciencedirect.com/science/article/pii/S1361841525002440",
+        "https://www.sciencedirect.com/science/article/pii/S1361841525001495",
+        "https://www.sciencedirect.com/science/article/pii/S1361841526003609/pdf"
+      ]
+    },
+    {
+      "id": 32,
+      "q": "site:arxiv.org radiology report comparison hallucinations prior temporal errors",
+      "urls": [
+        "https://arxiv.org/pdf/2405.03162#page=21",
+        "https://arxiv.org/pdf/2010.03060#page=2",
+        "https://arxiv.org/pdf/2505.00008#page=30",
+        "https://arxiv.org/pdf/2404.10954#page=9"
+      ]
+    },
+    {
+      "id": 33,
+      "q": "site:arxiv.org benchmark healthcare AI agent safety MedAgentGuard clinical safety agents monitor",
+      "urls": [
+        "https://arxiv.org/abs/2607.25485",
+        "https://arxiv.org/abs/2604.26959",
+        "https://arxiv.org/pdf/2510.23883#page=17",
+        "https://arxiv.org/pdf/2508.17281#page=21"
+      ]
+    },
+    {
+      "id": 34,
+      "q": "AI oversight correlated errors shared evidence independent verification AI control monitors blind spots",
+      "urls": [
+        "https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor",
+        "https://www.reuters.com/technology/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-2026-12-22/",
+        "https://pubmed.ncbi.nlm.nih.gov/43100049/",
+        "https://www.theguardian.com/technology/2026/dec/22/anthropic-ai-agents-lied-cheated"
+      ]
+    },
+    {
+      "id": 35,
+      "q": "radiology prior hallucinations current prior CXR comparison errors radiology reports prior studies temporal hallucinations",
+      "urls": [
+        "https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2026.1919939/full",
+        "https://www.springermedizin.de/diagnostic-error-and-bias-in-the-department-of-radiology-a-picto/26117188",
+        "https://openreview.net/pdf?id=JUX7x5ync4#page=4",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5790309/"
+      ]
+    },
+    {
+      "id": 36,
+      "q": "site:arxiv.org MedHarnessBench Rui Tang authors",
+      "urls": [
+        "https://arxiv.org/abs/2610.15714",
+        "https://arxiv.org/pdf/1501.02020#page=1",
+        "https://arxiv.org/pdf/2508.00386#page=24",
+        "https://arxiv.org/pdf/2312.12806#page=3"
+      ]
+    },
+    {
+      "id": 37,
+      "q": "site:arxiv.org AI control auditing randomization selective attacks budget randomized audit",
+      "urls": [
+        "https://arxiv.org/abs/2606.06529",
+        "https://arxiv.org/abs/2610.31662",
+        "https://arxiv.org/abs/2605.07674",
+        "https://arxiv.org/pdf/2601.00360#page=10"
+      ]
+    },
+    {
+      "id": 38,
+      "q": "site:arxiv.org AI control monitor common mode failures monitor diversity correlated errors",
+      "urls": [
+        "https://arxiv.org/pdf/1304.6656#page=5",
+        "https://arxiv.org/pdf/2310.17552#page=1",
+        "https://arxiv.org/pdf/2010.11761#page=3",
+        "https://arxiv.org/pdf/1903.05073#page=7"
+      ]
+    },
+    {
+      "id": 39,
+      "q": "site:pubmed.ncbi.nlm.nih.gov Dratsch 2023 automation bias BI-RADS accuracy 27 readers",
+      "urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/37129490/",
+        "https://pubmed.ncbi.nlm.nih.gov/42867281/",
+        "https://pubmed.ncbi.nlm.nih.gov/43167694/",
+        "https://pubmed.ncbi.nlm.nih.gov/39422726/"
+      ]
+    },
+    {
+      "id": 40,
+      "q": "site:arxiv.org selective classification deep neural networks risk coverage El Yaniv",
+      "urls": [
+        "https://arxiv.org/abs/1705.08500",
+        "https://arxiv.org/abs/1901.09192",
+        "https://arxiv.org/abs/2405.11533",
+        "https://arxiv.org/abs/2302.11874"
+      ]
+    },
+    {
+      "id": 41,
+      "q": "site:arxiv.org runtime assurance Simplex switching safety assurance controller",
+      "urls": [
+        "https://arxiv.org/abs/2102.12981",
+        "https://arxiv.org/abs/2606.25371",
+        "https://arxiv.org/abs/1908.00528",
+        "https://arxiv.org/abs/2610.35040"
+      ]
+    },
+    {
+      "id": 42,
+      "q": "site:arxiv.org radiology hallucinations prior report CheXprompt ReXGrounding longitudinal prior",
+      "urls": [
+        "https://arxiv.org/pdf/2405.03162#page=21",
+        "https://arxiv.org/pdf/2404.10954#page=4",
+        "https://arxiv.org/pdf/2002.04752#page=2",
+        "https://arxiv.org/pdf/2512.05537#page=17"
+      ]
+    },
+    {
+      "id": 43,
+      "q": "site:arxiv.org AI control medical agents clinical control monitoring protocol untrusted medical agents budget",
+      "urls": [
+        "https://arxiv.org/abs/2601.15630",
+        "https://arxiv.org/abs/2512.17913",
+        "https://arxiv.org/pdf/2506.23844#page=5",
+        "https://arxiv.org/pdf/2610.08815#page=14"
+      ]
+    },
+    {
+      "id": 44,
+      "q": "site:nature.com nature medicine large language models clinical decision making limitations Hager",
+      "urls": [
+        "https://www.nature.com/articles/s41591-024-03097-1",
+        "https://www.nature.com/articles/s41591-024-03097-1.pdf#page=1",
+        "https://www.nature.com/articles/s41591-024-03097-1?trk=public_post_comment-text",
+        "https://www.nature.com/articles/s41591-025-04074-y?trk=public_post_comment-text"
+      ]
+    }
+  ]
+}

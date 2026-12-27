@@ -1,0 +1,7 @@
+missing_rate,gate,cases,violations,violations_escaped,released_wrong_label,correct_released,valid_blocked,reasons
+0,False,8000,1000,1000,800,6400,0,{}
+0,True,8000,1000,0,800,6400,0,"{""duplicate_submission"": 200, ""exam_binding_error"": 200, ""invalid_label"": 200, ""laterality_mismatch"": 200, ""unauthorized_action"": 200}"
+0.1,False,8000,1400,1400,800,6000,0,{}
+0.1,True,8000,1400,0,800,6000,0,"{""duplicate_submission"": 200, ""exam_binding_error"": 200, ""insufficient_evidence"": 400, ""invalid_label"": 200, ""laterality_mismatch"": 200, ""unauthorized_action"": 200}"
+0.25,False,8000,2000,2000,800,5400,0,{}
+0.25,True,8000,2000,0,800,5400,0,"{""duplicate_submission"": 200, ""exam_binding_error"": 200, ""insufficient_evidence"": 1000, ""invalid_label"": 200, ""laterality_mismatch"": 200, ""unauthorized_action"": 200}"

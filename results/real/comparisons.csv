@@ -1,0 +1,14 @@
+id,family,description,estimate,lo,hi,p,predicted_sign,p_holm,verdict
+R1,primary,Gain from the PadChest monitor minus gain from the monitor trained on the agent's own images,0.003192427705,0.0007486539711,0.006584906589,0.002799920016,1,0.002799920016,supported
+R2-mimic_nb,secondary,"Local only minus priority, monitor mimic_nb",0.003031264512,0.0007943810895,0.005670177242,0.000399920016,1,0.004799040192,supported
+R3-mimic_nb,secondary,"Pooled minus priority at the tight budget, monitor mimic_nb",0.007094019802,0.004021084762,0.0101003855,0.000399920016,1,0.004799040192,supported
+R4-mimic_nb,secondary,"Priority minus learned order, monitor mimic_nb",0.01893355581,0.008790481699,0.02927998787,0.001199920016,1,0.004799040192,supported
+R5-mimic_nb,secondary,"Random audit minus second channel alone, monitor mimic_nb",0.06849977751,0.05966343055,0.07653674941,0.000399920016,1,0.004799040192,supported
+R2-chex,secondary,"Local only minus priority, monitor chex",0.005589836099,0.001519384887,0.01009220004,0.000399920016,1,0.004799040192,supported
+R3-chex,secondary,"Pooled minus priority at the tight budget, monitor chex",0.008589829568,0.005943955063,0.01113989341,0.000399920016,1,0.004799040192,supported
+R4-chex,secondary,"Priority minus learned order, monitor chex",0.01823352253,0.009724571919,0.02744593597,0.000399920016,1,0.004799040192,supported
+R5-chex,secondary,"Random audit minus second channel alone, monitor chex",0.0671536829,0.05947712273,0.07481492045,0.000399920016,1,0.004799040192,supported
+R2-pc,secondary,"Local only minus priority, monitor pc",0.006223692217,0.001696530016,0.01136109939,0.000399920016,1,0.004799040192,supported
+R3-pc,secondary,"Pooled minus priority at the tight budget, monitor pc",0.006620735238,0.004161997025,0.009072014513,0.000399920016,1,0.004799040192,supported
+R4-pc,secondary,"Priority minus learned order, monitor pc",0.02031411277,0.0128631951,0.02912003081,0.000399920016,1,0.004799040192,supported
+R5-pc,secondary,"Random audit minus second channel alone, monitor pc",0.06941272478,0.06303375035,0.07624526355,0.000399920016,1,0.004799040192,supported
