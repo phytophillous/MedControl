@@ -1,0 +1,5 @@
+case_id,task,agent_id,model_version,role,prediction,probability,reference_label
+demo1,synthetic,a,1,agent,1,0.8,1
+demo2,synthetic,a,1,agent,1,0.6,0
+demo1,synthetic,b,1,monitor,0,0.3,1
+demo2,synthetic,b,1,monitor,1,0.7,0

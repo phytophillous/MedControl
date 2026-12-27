@@ -1,2 +1,6 @@
-"""MedControl: budget-constrained AI control under correlated failures (simulation only)."""
-__version__ = "1.0.0"
+"""MedControl research tools for reliability and budget-constrained oversight."""
+__version__ = "2.0.0a1"
+
+from .sdk import MedControl
+
+__all__ = ["MedControl", "__version__"]

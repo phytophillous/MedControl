@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.0a1 (unreleased)
+
+Added versioned classification inputs, adapters, paired reliability analysis and a local SDK.
+The original research tree is preserved at v1.0.0.
+
 ## 1.0.0 (2026-12-26)
 
 * Original pilot reproduced and its confound removed.

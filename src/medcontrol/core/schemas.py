@@ -40,7 +40,7 @@ class Prediction(Model):
     case_id: Name
     task: Name
     label: Name = "target"
-    n_classes: Annotated[int, Field(strict=True, ge=2)] = 2
+    n_classes: Annotated[int, Field(strict=True, ge=2, le=10000)] = 2
     prediction: Label
     reference_label: Label | None = None
     probability: Unit | None = None

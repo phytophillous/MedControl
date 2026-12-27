@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "medcontrol"
-version = "1.0.0"
-description = "Budget-constrained AI control under correlated failures: a synthetic medical imaging sandbox"
+version = "2.0.0a1"
+description = "Research tools for model reliability, correlated failures and budget-constrained human oversight"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

@@ -1,5 +1,22 @@
 # MedControl
 
+**2.0 research preview** · Evaluate classification outputs from multiple models and study how errors interact under limited review. For researchers and engineers using synthetic or approved public data. Clinicians can inspect research scenarios. No autonomous diagnosis or clinically validated allocation rules.
+
+From a checkout with Python 3.11 or newer, run `python -m pip install -e ".[dev]"`.
+
+```python
+from medcontrol import MedControl
+
+mc = MedControl()
+experiment = mc.load_data("examples/predictions.csv", source="synthetic-v1")
+results = mc.evaluate(experiment, bins=5)
+print(results.report())
+```
+
+[Installation](docs/INSTALLATION.md) · [SDK](docs/API_REFERENCE.md) · [Formats](docs/DATA_FORMATS.md) · [Methods](docs/RESEARCH_METHODOLOGY.md) · [Baseline audit](docs/AUDIT.md) · [Contributing](CONTRIBUTING.md)
+
+## Preserved 1.0 studies
+
 **Budget-constrained AI control under correlated failures in medical imaging agents**
 
 ![Shared mistakes of real models, and risk by review budget](figures/figure9_real_cases.png)
