@@ -1,0 +1,9 @@
+# Review experiments
+
+Build review.Case objects from public predictions only. Use separate patient keys for development and evaluation. fit(dev, dev_labels) estimates wrong and jointly wrong fractions within four cells defined by disagreement and uncertainty >= 0.5. Add one success and one failure to each cell, including empty cells. This coarse learned baseline can rank unseen cells too highly.
+
+allocate accepts a cost budget, reviewer case capacities, seed and optional development history. Hybrid accepts nonnegative weights over disagreement, uncertainty, shift, severity, learned and correlation. A priority is a weighted sum, optionally divided by cost. Components are pre-division. High values are reviewed first, with seeded tie breaks. Skip unaffordable cases. In a retrospective benchmark, sensitivity and induced error are hypothetical reviewer probabilities. Each selected error removes sensitivity expected errors and a correct selection adds induced expected errors. Coverage counts unreviewed cases. Run multiple budgets and reviewer settings on the same panel. Timing varies.
+
+Workspace pairs an agent and monitor by case, using external uncertainty first, then one minus confidence, then one minus assigned probability. Feedback is an independent list. Keep exported synthetic decisions separate from training and reference data.
+
+For robustness use shift on numeric quality scores, prevalence indicators or error indicators with fixed reference cuts. PSI floors empty rates at 1e-6 then renormalizes. Compare categorical devices, sites, subgroups or versions as separate strata. Compare comparable reports with drift. Use detection on a sequence of window scores with a known intervention. Covariate and label marginals can be measured with appropriate observations. A changed marginal alone cannot identify concept drift. Avoid treating numeric codes for hospitals as distances.

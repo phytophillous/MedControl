@@ -46,3 +46,19 @@ def test_feedback():
     with pytest.raises(ValueError):
         Feedback(key="demo", action="reject", correction=0, duration_s=3)
     assert Feedback(key="demo", action="correct", correction=1, reason="demo", duration_s=2).correction == 1
+
+
+def test_workspace():
+    from medcontrol.adapters import load
+    from medcontrol.review.workspace import Workspace
+    data = load("examples/predictions.csv")
+    old = data.manifest
+    session = Workspace(data, "target", "a", "b", 1)
+    item = session.next_case()
+    assert "reference_label" not in item and item["prediction"] != item["monitor"]
+    feedback = Feedback(key=item["key"], duration_s=2, action="reject")
+    session.record(feedback)
+    assert data.manifest == old and session.next_case() is None
+    assert "reject" in session.export()
+    with pytest.raises(ValueError):
+        session.record(feedback)
