@@ -33,3 +33,5 @@ simulate(condition, protocols, budget, seed, batches, tables=None) wraps the pai
 ## Multi-site evaluation
 
 The optional research workflow in `medcontrol.federated` accepts serialized site-level paired error summaries under a shared round contract. See [the multi-site guide](FEDERATED_EVALUATION.md) for a runnable example and interpretation.
+
+The `medcontrol.differential_privacy` module provides `PatientPair`, `PrivacyLedger.release` and `PrivacyLedger.budget` for one-patient-per-cell noisy releases under an explicit trusted-curator scope. See [the private release guide](DIFFERENTIAL_PRIVACY.md) for setup, reproducible examples and accounting assumptions.

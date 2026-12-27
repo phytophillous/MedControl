@@ -1,5 +1,11 @@
 # Development checks
 
+## M3 — Differential privacy and persistent budget accounting
+
+Windows, Python 3.11.4. All 291 tests passed in 79.72 seconds, including ten new mechanism, ledger and synthetic utility tests. Editable install with the dp extra succeeded and pip check found no broken dependencies. Both original locks and all six outputs verified. Protected research assets match v1.0.0. The existing Starlette TestClient deprecation warning remains.
+
+The local release demo spent 500000 microepsilon units from a budget of 1000000. A separate invocation returned the identical stored release and budget. Tests exercised sensitivity, integer noise, conservative OpenDP privacy maps, exhaustion, concurrency, retries, rollback and undefined estimates. An independent AI expert reviewed the method and implementation. The utility study used public synthetic counts and a separate seeded sampler. Opacus was evaluated for future training, not installed. OpenDP's contrib vetting status, cross-site contribution enforcement and the separate BFV workflow remain documented limitations. See DIFFERENTIAL_PRIVACY.md.
+
 ## M2 — Data protection and encrypted sums
 
 Windows, Python 3.11.4. All 281 tests passed in 77.08 seconds, including eight new local data-protection tests and four encrypted-round tests. Editable install with dev, app, crypto and secure extras succeeded and pip check found no broken dependencies. Both original locks and six outputs verified. Protected research assets have no changes relative to v1.0.0. The previously observed Starlette deprecation warning remains.

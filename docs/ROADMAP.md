@@ -22,8 +22,9 @@ Local data protection and an optional BFV encrypted-sum prototype are implemente
 
 ### M3 — Privacy accounting (10, 16, 17)
 
-- [ ] Keep seeded noise_trial as a utility demo. Define adjacency, patient contribution bounds, epsilon, delta and composition for released statistics.
-- [ ] Test budget exhaustion and repeated releases. Report distortion across sample sizes. Evaluate Opacus separately for model training if applicable.
+- [x] Keep seeded noise_trial as a utility demo. Define adjacency, patient contribution bounds, epsilon, delta and composition for released statistics.
+- [x] Test budget exhaustion and repeated releases. Report distortion across sample sizes. Evaluate Opacus separately for model training if applicable.
+- [ ] Independently validate the release implementation and contribution enforcement across actual institutions before deployment. See [M3 guide](DIFFERENTIAL_PRIVACY.md).
 
 ### M4 — Integrity and communication (10, 11, 17)
 
