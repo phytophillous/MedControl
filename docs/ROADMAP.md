@@ -14,10 +14,11 @@ Implemented in medcontrol.federated. See [multi-site evaluation](FEDERATED_EVALU
 
 ### M2 — Data protection and secure aggregation (7, 10, 13, 17)
 
-SecureSum is an interface. The local API has two roles and in-memory storage.
+Local data protection and an optional BFV encrypted-sum prototype are implemented. See [M2 guide](SECURE_AGGREGATION.md).
 
-- [ ] Define the adversary, minimum participation, dropout and collusion assumptions. Implement minimization, access checks, retention controls and redacted audit events.
-- [ ] Evaluate Flower and an audited secure sum backend. Test a multi-process synthetic round, failure below quorum, duplicate rejection and parity with M1. Document what the coordinator can observe.
+- [x] Define the adversary, minimum participation, dropout and collusion assumptions. Implement minimization, access checks, retention controls and redacted audit events.
+- [x] Evaluate Flower and test a multi-process encrypted round with TenSEAL. Check missing sites, duplicate rejection, dropout and parity with M1. Document coordinator visibility.
+- [ ] Verify independent security audit coverage for the chosen backend and protocol, and validate authenticated deployment with independent key custody before sensitive data use.
 
 ### M3 — Privacy accounting (10, 16, 17)
 

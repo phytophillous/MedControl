@@ -1,5 +1,11 @@
 # Development checks
 
+## M2 — Data protection and encrypted sums
+
+Windows, Python 3.11.4. All 281 tests passed in 77.08 seconds, including eight new local data-protection tests and four encrypted-round tests. Editable install with dev, app, crypto and secure extras succeeded and pip check found no broken dependencies. Both original locks and six outputs verified. Protected research assets have no changes relative to v1.0.0. The previously observed Starlette deprecation warning remains.
+
+The TenSEAL BFV prototype ran with separate spawned processes for all three sites, the coordinator and the trustee. Encrypted pooled counts and metrics matched M1, including an unlabeled panel. Duplicate and missing participants, empty cohorts, excessive bounds, worker failure and timeout were exercised. An independent AI expert reviewed the threat model and implementation. An independent security audit of the backend and authenticated remote deployment remain pending. See SECURE_AGGREGATION.md for assumptions, sample byte counts and the Flower compatibility investigation.
+
 ## M1 — Federated evaluation on synthetic data
 
 Windows, Python 3.11.4. All 269 tests passed in 22.09 seconds, including nine new federated regression cases. Both research locks and six saved outputs verified. The original data, configurations, results, figures, standalone dashboard and legacy experiments have no changes relative to v1.0.0. The installed Starlette TestClient emitted its existing httpx deprecation warning.

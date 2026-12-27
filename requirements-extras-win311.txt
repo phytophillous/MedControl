@@ -52,6 +52,7 @@ streamlit==1.69.0
 typing-inspection==0.4.5
 typing_extensions==4.16.0
 tzdata==2026.6
+tenseal==0.3.18
 urllib3==2.8.1
 uvicorn==0.58.0
 watchdog==7.1.1

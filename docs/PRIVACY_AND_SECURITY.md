@@ -4,6 +4,8 @@ Use synthetic or appropriately licensed public material only. Do not upload clin
 
 ## Site experiments
 
+For M2, see [local data protection and encrypted sums](SECURE_AGGREGATION.md). The optional BFV prototype performs a local encrypted aggregation with a separate trustee and a complete nonempty roster. Production transport, independent audit and privacy accounting remain open.
+
 The M1 round coordinator in `medcontrol.federated` adds a versioned study contract, roster validation, missing-case accounting and byte counts to the plaintext simulation. See [multi-site evaluation](FEDERATED_EVALUATION.md).
 
 privacy.local reduces a complete paired label panel to four counts (neither, second only, first only, both wrong), model versions, task and label. Counts expose cohort size, marginal and joint errors, and can reveal rare events. aggregate assumes disjoint sites and pools plaintext tables. It cannot detect repeated patients across sites. Pooled phi can differ from within-site phi. Do not average site AUROCs to obtain a pooled AUROC.

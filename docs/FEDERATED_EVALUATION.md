@@ -23,3 +23,5 @@ Run `python examples/federated_evaluation.py` from the repository root after ins
 The public entry points are `RoundContract`, `SiteCohort`, `summarize_site` and `aggregate_round` in `medcontrol.federated`. Serialize each local SiteSummary with `model_dump_json()`. The default coordinator requires all expected submissions. Explicit `allow_partial=True` allows a nonempty subset and reports missing sites. The returned RoundReport exposes counts, metrics, site results and incoming byte totals. See tests/test_federated.py for parity against the pooled SDK.
 
 The runnable example yields 9 union cases, 8 matches and 7 labeled pairs. The four error cells are (2, 1, 2, 2), giving joint error 2/7, overlap 2/5 and phi 1/6. The serialized messages total 2,694 UTF-8 bytes in the tested environment. The regression fixture additionally exercises unequal multiclass sites of sizes 2, 5 and 7, and all-unlabeled and constant-outcome panels.
+
+The same example accepts `--secure` with the optional secure extra. See the [M2 guide](SECURE_AGGREGATION.md) for threat assumptions and communication measurements.

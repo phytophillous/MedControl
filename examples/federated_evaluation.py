@@ -1,9 +1,11 @@
-"""M1 demonstration. Run from the checkout with an installed MedControl package."""
+"""Synthetic plaintext and encrypted demonstrations."""
+import argparse
+
 from medcontrol.core.schemas import Model, Prediction
 from medcontrol.federated import RoundContract, SiteCohort, aggregate_round, summarize_site
 
 
-def main() -> None:
+def main(secure: bool = False) -> None:
     sites = tuple(SiteCohort(site_id=f"site-{i}", cohort_id=f"synthetic-{i}")
                   for i in range(1, 4))
     models = (Model(agent_id="draft", model_version="1"),
@@ -20,7 +22,7 @@ def main() -> None:
         [(0, 1, 0), (0, 0, 1), (None, 0, 1)],
         [(0, 0, 0), (1, 0, 1), (1, 0, 0), (0, 0, None)],
     )
-    payloads = []
+    local_cohorts = []
     for site, cohort in zip(sites, cohorts):
         rows = [
             Prediction(**model.model_dump(), case_id=f"local-{index}",
@@ -30,10 +32,19 @@ def main() -> None:
             for model, prediction in zip(models, (first, second))
             if prediction is not None
         ]
-        payloads.append(summarize_site(contract, site, rows).model_dump_json())
-    report = aggregate_round(contract, payloads)
+        local_cohorts.append((site, rows))
+    if secure:
+        from medcontrol.secure_aggregation import secure_round
+        report = secure_round(contract, local_cohorts)
+    else:
+        report = aggregate_round(contract, [
+            summarize_site(contract, site, rows).model_dump_json()
+            for site, rows in local_cohorts
+        ])
     print(report.model_dump_json(indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--secure", action="store_true")
+    main(parser.parse_args().secure)

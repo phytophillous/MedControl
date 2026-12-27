@@ -1,6 +1,6 @@
 # Installation
 
-Use `python -m pip install -e ".[dev,app,crypto]"` for all preview tests. Windows Python 3.11 pins for this combination are in requirements-extras-win311.txt. The real extra remains separate and is only needed for new image inference.
+Use `python -m pip install -e ".[dev,app,crypto,secure]"` for all preview tests. Windows Python 3.11 pins for this combination are in requirements-extras-win311.txt. The real extra remains separate and is only needed for new image inference.
 
 From a checkout create a virtual environment with Python 3.11+ using `python -m venv .venv`. Activate with `.venv\Scripts\Activate.ps1` on Windows or `source .venv/bin/activate` on Linux or WSL. Run `python -m pip install -e ".[dev]"`, `python -m pytest -q` and `medcontrol verify` at the repository root. Node enables the dashboard parity test. No GPU is required.
 
