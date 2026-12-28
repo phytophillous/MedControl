@@ -1,6 +1,6 @@
 # MedControl
 
-**2.0.0rc2 research release candidate** · Evaluate outputs from multiple models and study how errors interact under limited review. For researchers and engineers using synthetic or approved public data. Clinicians can inspect research scenarios. No autonomous diagnosis or clinically validated allocation rules.
+**2.0.0 research release** · Evaluate outputs from multiple models and study how errors interact under limited review. For researchers and engineers using synthetic or approved public data. Clinicians can inspect research scenarios. No autonomous diagnosis or clinically validated allocation rules.
 
 The framework evaluates and monitors reliability, calibration, disagreement and shift; compares constrained human-review policies; and provides optional distributed evaluation, privacy and cryptographic research prototypes. Imaging adapters support task-specific metrics for external segmentation, detection and structured findings. See the [evidence record](docs/RESEARCH_EVIDENCE.md) and [release review](docs/RELEASE_REVIEW.md) for verified scope and outstanding validation.
 
@@ -64,7 +64,7 @@ The simulation results follow from short algebra ([docs/MATHEMATICS.md](docs/MAT
 Python 3.11 or newer. The original study ran on Linux. See the Windows baseline in [AUDIT.md](docs/AUDIT.md).
 
 ```bash
-git clone <your repository URL>
+git clone https://github.com/phytophillous/MedControl.git
 cd MedControl
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate

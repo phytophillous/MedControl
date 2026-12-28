@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.0 (2026-12-28)
+
+* First public research release of MedControl 2.0, incorporating the preserved 1.0 research baseline and the reviewed RC2 implementation.
+* Published for synthetic and approved public-data research with the documented validation and dependency limitations. The open Pillow advisory remains tracked pending an official patched package.
+
 ## 2.0.0rc2 (unreleased research candidate)
 
 * Completed the image license and provenance review, including the bundled NIH thumbnails and optional Pexels credit.

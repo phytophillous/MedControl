@@ -1,6 +1,6 @@
 # MedControl 2.0 release candidate review
 
-Local research candidate, 2026-12-28. This review covers M8A (scientific and technical audit), M8B (documentation and packaging) and the RC2 image and dependency follow-up. Publication is a separate step. The preserved baseline is tagged `v1.0.0`.
+Research release review, 2026-12-28. This review covers M8A (scientific and technical audit), M8B (documentation and packaging), the RC2 image and dependency follow-up, and preparation of the first public research release 2.0.0. The preserved local research baseline is tagged `v1.0.0`.
 
 ## Scientific and technical findings
 
