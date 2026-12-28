@@ -5,7 +5,7 @@ import pytest
 from medcontrol import MedControl
 from medcontrol.federated import RoundContract
 from medcontrol.review import Feedback
-from medcontrol.review.history import ReviewHistory
+from medcontrol.review.history import ReviewHistory, queue_order_digest
 
 
 def test_sdk_research_connections():
@@ -40,6 +40,27 @@ def test_local_history_retention_and_stale_feedback():
     assert store.summaries() == []
     with pytest.raises(ValueError,match="expired"):
         store.record(first,revision=1,decision=decision)
+
+
+def test_reordered_drafts_have_distinct_review_history():
+    mc = MedControl()
+    data = mc.load_data("examples/predictions.csv")
+    reordered = data.model_copy(update={"rows": tuple(reversed(data.rows))})
+    assert data.manifest["sha256"] == reordered.manifest["sha256"]
+    store = ReviewHistory()
+    context = dict(dataset=data.manifest["sha256"], label="target", agent="a",
+                   monitor="b", policy="first", budget=1)
+    def open_queue(experiment):
+        order = queue_order_digest(experiment,"target","a","b")
+        return store.open(context | {"order":order},
+                          lambda:mc.review_workspace(experiment,"target","a","b",1,"first"))
+    first = open_queue(data)
+    key = first.workspace.next_case()["key"]
+    store.record(first,revision=0,decision=Feedback(key=key,action="accept",duration_s=1))
+    second = open_queue(reordered)
+    assert second.revision == 0
+    assert second.workspace.next_case()["key"] != key
+    assert open_queue(data) is first
 
 
 def test_dashboard_all_reports_and_retained_feedback():

@@ -1,6 +1,7 @@
 """Bounded local workspace history for a single dashboard session."""
 from collections.abc import Callable
 from dataclasses import dataclass
+from hashlib import sha256
 import json
 import math
 from secrets import token_hex
@@ -8,6 +9,15 @@ from time import monotonic
 
 from . import Feedback
 from .workspace import Workspace
+from ..core.schemas import Experiment
+
+
+def queue_order_digest(data: Experiment, label: str, agent: str, monitor: str) -> str:
+    """Identify the eligible draft order independently of the canonical data digest."""
+    monitor_keys = {r.case_id for r in data.rows if r.label == label and r.agent_id == monitor}
+    ordered = [r.case_id for r in data.rows if r.label == label and r.agent_id == agent
+               and r.case_id in monitor_keys]
+    return sha256(json.dumps(ordered, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
 @dataclass

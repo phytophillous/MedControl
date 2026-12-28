@@ -35,6 +35,8 @@ Local session mode uses public draft and monitor predictions with explicit uncer
 
 Team API mode connects only to a localhost service on the chosen port. Enter the opaque review ID and an externally provisioned bearer credential. Credentials are scoped to the selected port and changing ports requires a new entry. A team queue survives separate browser sessions while the API process and its retention window remain active. The server replaces original case keys with review-only aliases and removes references before routing. Concurrent clients use an explicit queue revision; stale decisions are rejected and the UI refreshes. Researchers create queues, authorized reviewers record decisions, and readers cannot access case-level review histories.
 
+Local history distinguishes reordered eligible drafts because first, seeded random and tied rankings can depend on input order. Local exports retain the caller's case aliases; use approved non-identifying aliases. Team API exports use review-only aliases instead.
+
 ## Local API usage
 
 Provision distinct secrets in the environment as MEDCONTROL_RESEARCHER_TOKEN, MEDCONTROL_REVIEWER_TOKEN and MEDCONTROL_READER_TOKEN. Keep them out of Git and logs. Start the loopback service in a separate trusted process:

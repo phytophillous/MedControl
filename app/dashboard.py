@@ -9,7 +9,7 @@ import streamlit as st
 
 from medcontrol import MedControl
 from medcontrol.review import Feedback
-from medcontrol.review.history import ReviewHistory
+from medcontrol.review.history import ReviewHistory, queue_order_digest
 from medcontrol.robustness import drift, shift
 from app.research_reports import render_research_reports, percent
 from app.api_review import render_api_review
@@ -132,7 +132,8 @@ def render_review():
     capacity = len({r.case_id for r in data.rows if r.label==label and r.agent_id==agent})
     budget = st.number_input("Review capacity",0,capacity,min(10,capacity))
     context = dict(dataset=manifest["sha256"],source=manifest["source"],label=label,
-                   agent=agent,monitor=monitor,policy=policy,budget=budget,seed=0)
+                   agent=agent,monitor=monitor,policy=policy,budget=budget,seed=0,
+                   order=queue_order_digest(data,label,agent,monitor))
     if "review_history" not in st.session_state:
         st.session_state.review_history = ReviewHistory()
     history = st.session_state.review_history
