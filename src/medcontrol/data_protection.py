@@ -129,11 +129,17 @@ class ResearchStore:
         with self._lock:
             self._purge()
             self._authorize(credential, site.site_id, Role.ANALYST, "create_summary")
-            try:
-                summary = summarize_site(contract, site, minimize_predictions(rows))
-            except Exception:
+        # Iterating caller-provided data can be slow or call back into this store.
+        # Grants are fixed for the lifetime of the store.
+        try:
+            summary = summarize_site(contract, site, minimize_predictions(rows))
+        except Exception:
+            with self._lock:
+                self._purge()
                 self._record(site.site_id, "create_summary", "error")
-                raise
+            raise
+        with self._lock:
+            self._purge()
             artifact_id = secrets.token_hex(16)
             while (site.site_id, artifact_id) in self._artifacts:
                 artifact_id = secrets.token_hex(16)

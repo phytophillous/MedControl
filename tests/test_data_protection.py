@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 import json
+from threading import Thread
 
 import pytest
 
@@ -129,6 +130,29 @@ def test_retention_and_error_redaction(panel, store):
     ]
     elapsed[0] = 30
     assert [e.outcome for e in service.read_audit("audit-a", site.site_id)] == ["allowed"]
+
+
+def test_summary_iterator_can_read_existing_artifact(panel, store):
+    contract, rows = panel
+    service, _ = store
+    site = contract.expected_sites[0]
+    original = service.create_summary("secret-a", contract, site, rows)
+    completed = []
+
+    def source():
+        assert service.read_summary("secret-a", site.site_id, original).counts.matched == 2
+        yield from rows
+
+    def create():
+        completed.append(service.create_summary("secret-a", contract, site, source()))
+
+    worker = Thread(target=create, daemon=True)
+    worker.start()
+    worker.join(timeout=3)
+    assert not worker.is_alive(), "caller iterator deadlocked the research store"
+    assert len(completed) == 1
+    assert service.read_summary("secret-a", site.site_id, completed[0]) == summarize_site(
+        contract, site, rows)
 
 
 @pytest.mark.parametrize("duration", [0, -1, float("nan"), float("inf"), True])

@@ -14,6 +14,8 @@ Each labeled pair contributes to exactly one cell in the order neither model wro
 
 Pooled estimates weight sites by their eligible observations. Site estimates answer a different question about each local population. Pooled correlation can differ from within-site correlation because of differences in case mix and marginal error frequencies. These are descriptive estimates, with no inference about new institutions. AUROC and calibration from this count table are unavailable.
 
+The contract orders the first and second model explicitly. SDK output orders pairs by role and alias, so reverse the directional marginal and conditional rates and the off-diagonal cells when comparing the opposite order. The newer workflows evaluate phi from the integer determinant and four integer marginal counts before converting to floating point. This is equivalent to Pearson correlation of the two error indicators and avoids spurious undefined values or values outside [-1, 1] on very imbalanced tables. The frozen v1 mathematical engine is unchanged.
+
 ## Data disclosure
 
 Use synthetic or approved public data for these exercises. The coordinator receives site and cohort aliases, study metadata and integer counts. Small counts can reveal rare events. Report bytes for serialized application submissions separately from eventual transport overhead. The round contract and completeness checks detect duplicate submissions within one aggregation, but authentication, confidentiality, persistent replay prevention, secure aggregation and differential privacy require later milestones.

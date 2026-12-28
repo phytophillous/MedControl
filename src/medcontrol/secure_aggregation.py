@@ -122,7 +122,7 @@ def secure_round(contract: RoundContract,
     if (type(max_local_cases) is not int or max_local_cases < 1 or
             2 * len(sites) * max_local_cases >= PLAIN_MODULUS):
         raise ValueError("declared count bound exceeds safe plaintext range")
-    if not math.isfinite(timeout) or timeout <= 0:
+    if type(timeout) not in (int, float) or not math.isfinite(timeout) or timeout <= 0:
         raise ValueError("timeout must be positive and finite")
     ctx = get_context("spawn")
     deadline = monotonic() + timeout
@@ -148,7 +148,7 @@ def secure_round(contract: RoundContract,
         start(_trustee_worker, (contract, max_local_cases), child)
         public = receive(trustee)
         readers = []
-        for (site, rows) in cohorts:
+        for site, (_, rows) in zip(sites, cohorts):
             reader, writer = ctx.Pipe(duplex=False)
             channels.extend((reader, writer))
             readers.append(reader)

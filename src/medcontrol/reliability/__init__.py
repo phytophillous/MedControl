@@ -1,5 +1,4 @@
 """Descriptive metrics for a single endpoint, with explicit missing estimates."""
-import math
 from collections.abc import Sequence
 
 import numpy as np
@@ -7,7 +6,7 @@ from scipy.special import entr
 from scipy.stats import rankdata
 
 from ..core.schemas import Prediction
-from ..evidence import dependence
+from ..core.paired_counts import paired_dependence
 
 Rows = Sequence[Prediction]
 
@@ -115,11 +114,9 @@ def compare(first: Rows, second: Rows) -> dict:
     n = len(pairs)
     a = np.array([r.prediction != r.reference_label for r, _ in pairs], dtype=bool)
     b = np.array([s.prediction != s.reference_label for _, s in pairs], dtype=bool)
-    dep = dependence(float(a.mean()), float(b.mean()), float((a & b).mean())) if n else {}
-    names = ("agent_error", "monitor_error", "joint_error", "phi", "jaccard",
-             "p_monitor_given_agent", "p_agent_given_monitor")
+    dep = paired_dependence(tuple(int(v.sum()) for v in (~a & ~b, ~a & b, a & ~b, a & b)))
     aliases = dict(phi="error_correlation", jaccard="error_overlap")
-    result = {aliases.get(k,k): float(dep[k]) if n and math.isfinite(dep[k]) else None for k in names}
+    result = {aliases.get(k,k): value for k, value in dep.items()}
     return dict(result, matched=len(matched), labeled=n,
                 disagreement=_ratio(sum(r.prediction != s.prediction for r,s in matched), len(matched)),
                 same_wrong_answer=_ratio(sum(r.prediction == s.prediction != r.reference_label

@@ -56,6 +56,9 @@ def test_missing_duplicate_and_bound(panel):
         secure_round(contract, cohorts, max_local_cases=PLAIN_MODULUS)
     with pytest.raises(ValueError, match="nonempty"):
         secure_round(contract, [*cohorts[:2], (cohorts[2][0], [])])
+    for invalid in (True, "1", float("inf")):
+        with pytest.raises(ValueError, match="timeout"):
+            secure_round(contract, cohorts, timeout=invalid)
 
 
 def test_dropout_aborts(panel):
@@ -70,7 +73,9 @@ def test_zero_labeled_round(panel):
     contract, cohorts = panel
     cohorts = [(site, [row.model_copy(update={"reference_label": None}) for row in rows])
                for site, rows in cohorts]
-    result = secure_round(contract, cohorts, max_local_cases=4)
+    # Mapping inputs accepted by preflight validation must be normalized before dispatch.
+    result = secure_round(contract, [(site.model_dump(), rows) for site, rows in cohorts],
+                          max_local_cases=4)
     assert result.counts.labeled == 0
     assert result.metrics.joint_error is None
     assert result.metrics.error_correlation is None

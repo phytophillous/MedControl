@@ -34,6 +34,8 @@ Local data protection and an optional BFV encrypted-sum prototype are implemente
 
 ### M5 — Oversight and robustness (5–8, 12, 15, 16)
 
+The [M1–M4 integration audit](M1_M4_AUDIT.md) is complete for the synthetic research preview. The audit retains the outstanding external security and validation items above and records one open Pillow dependency advisory.
+
 - [ ] Compare the current four-cell ranking and greedy allocation against fitted policies and cost-aware optimization. Lock independent development and test splits. Test leakage, capacity, reviewer heterogeneity and sensitivity to budgets.
 - [ ] Evaluate paired intervals, ablations, false alarms and detection delays under known shifts. Separate observed changes from causal explanations.
 

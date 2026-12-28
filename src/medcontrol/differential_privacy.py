@@ -21,7 +21,7 @@ from typing import Annotated, Literal
 from pydantic import Field
 
 from .core.schemas import Name, Record
-from .evidence import dependence
+from .core.paired_counts import paired_dependence
 
 
 MAX_I64 = 2**63 - 1
@@ -109,15 +109,7 @@ def _mechanism(microepsilon: int):
 
 
 def _metrics(cells: Cells) -> DependenceMetrics:
-    _, b, a, joint = cells
-    n = sum(cells)
-    values = (dependence((a + joint) / n, (b + joint) / n, joint / n) if n else {})
-    names = ("agent_error", "monitor_error", "joint_error", "phi", "jaccard",
-             "p_monitor_given_agent", "p_agent_given_monitor")
-    return DependenceMetrics(n=n, **{
-        name: float(values[name]) if n and math.isfinite(values[name]) else None
-        for name in names
-    })
+    return DependenceMetrics(n=sum(cells), **paired_dependence(cells))
 
 
 class PrivacyLedger:
@@ -147,20 +139,36 @@ class PrivacyLedger:
                 )
             """)
             existing = db.execute(
-                "SELECT scope_id, total_microepsilon FROM scope WHERE singleton = 1"
+                "SELECT scope_id, total_microepsilon, fingerprint_key FROM scope WHERE singleton = 1"
             ).fetchone()
             expected = (self._scope.scope_id, self._scope.total_microepsilon)
             if existing is None:
+                self._fingerprint_key = secrets.token_bytes(32)
                 db.execute("INSERT INTO scope VALUES (1, ?, ?, ?)",
-                           (*expected, secrets.token_bytes(32)))
-            elif existing != expected:
-                raise ValueError("ledger scope or fixed budget differs from stored configuration")
+                           (*expected, self._fingerprint_key))
+            else:
+                if existing[:2] != expected:
+                    raise ValueError("ledger scope or fixed budget differs from stored configuration")
+                self._fingerprint_key = existing[2]
 
     def _connect(self) -> sqlite3.Connection:
         return sqlite3.connect(self._path, timeout=30)
 
+    def _check_identity(self, db: sqlite3.Connection) -> None:
+        """Detect changed scope or a newly created ledger under an existing handle."""
+        try:
+            row = db.execute(
+                "SELECT scope_id, total_microepsilon, fingerprint_key FROM scope WHERE singleton = 1"
+            ).fetchone()
+        except sqlite3.DatabaseError:
+            raise RuntimeError("privacy ledger unavailable or changed") from None
+        if row != (self._scope.scope_id, self._scope.total_microepsilon, self._fingerprint_key):
+            raise RuntimeError("privacy ledger unavailable or changed")
+
     def budget(self) -> BudgetStatus:
         with closing(self._connect()) as db:
+            db.execute("BEGIN")
+            self._check_identity(db)
             spent = db.execute("SELECT COALESCE(SUM(microepsilon), 0) FROM releases").fetchone()[0]
         total = self._scope.total_microepsilon
         return BudgetStatus(total_microepsilon=total, spent_microepsilon=spent,
@@ -175,8 +183,8 @@ class PrivacyLedger:
                                sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()
         with closing(self._connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
-            key = db.execute("SELECT fingerprint_key FROM scope WHERE singleton = 1").fetchone()[0]
-            fingerprint = hmac.new(key, canonical, hashlib.sha256).digest()
+            self._check_identity(db)
+            fingerprint = hmac.new(self._fingerprint_key, canonical, hashlib.sha256).digest()
             previous = db.execute(
                 "SELECT microepsilon, fingerprint, release_json FROM releases WHERE query_id = ?",
                 (query.query_id,),

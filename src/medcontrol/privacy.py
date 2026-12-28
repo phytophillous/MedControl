@@ -6,7 +6,7 @@ from typing import Protocol
 import numpy as np
 
 from .core.schemas import Experiment
-from .evidence import dependence
+from .core.paired_counts import paired_dependence
 
 
 @dataclass(frozen=True)
@@ -44,11 +44,8 @@ def aggregate(sites: list[Summary]) -> dict:
     """Plaintext pooling of disjoint sites under a common contract."""
     if not sites or any(s.schema != sites[0].schema for s in sites):
         raise ValueError("need comparable site summaries")
-    counts = [sum(v) for v in zip(*(s.cells for s in sites))]
-    n = sum(counts)
-    _,b,a,j = counts
-    stats = dependence((a+j)/n,(b+j)/n,j/n)
-    return dict(n=n, **{k:float(v) if math.isfinite(v) else None for k,v in stats.items()})
+    counts = tuple(sum(v) for v in zip(*(s.cells for s in sites)))
+    return dict(n=sum(counts), **paired_dependence(counts))
 
 
 def noise_trial(summary: Summary, epsilon: float, seed: int) -> float:

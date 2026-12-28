@@ -1,5 +1,9 @@
 # Development checks
 
+## M1–M4 integration audit
+
+Windows, Python 3.11.4. All 312 tests passed in 76.07 seconds, including eight new regression cases and the cross-module synthetic test. Both original locks and six outputs verified; protected research assets match v1.0.0. The previously observed Starlette warning remains. pip check succeeded. pip-audit found one known vulnerability in Pillow 13.0.0 with no listed patched release. See [the audit report](M1_M4_AUDIT.md) for reproductions, numerical checks, fixes, performance measurements and remaining limitations.
+
 ## M4 — Integrity, key custody and authenticated HPKE messages
 
 Windows, Python 3.11.4. All 304 tests passed in 69.86 seconds, including thirteen new integrity, key serialization, protected message and benchmark tests. pip check found no broken dependencies. Both original locks and all six outputs verified. Protected research assets match v1.0.0. The existing Starlette TestClient deprecation warning remains.

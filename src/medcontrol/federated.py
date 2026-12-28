@@ -4,14 +4,13 @@ Only aggregate counts cross the site boundary. The coordinator cannot verify
 patient disjointness or the accuracy of counts supplied by sites.
 """
 import json
-import math
 from collections.abc import Iterable
 from typing import Annotated, Literal, Self
 
 from pydantic import Field, field_validator, model_validator
 
 from .core.schemas import Experiment, Model, Name, Prediction, Record
-from .evidence import dependence
+from .core.paired_counts import paired_dependence
 
 
 Count = Annotated[int, Field(strict=True, ge=0)]
@@ -195,14 +194,10 @@ def summarize_site(contract: RoundContract, site: SiteCohort,
 
 def _metrics(counts: PairCounts) -> PairMetrics:
     n = counts.labeled
-    dep = (dependence((counts.first_wrong_only + counts.both_wrong) / n,
-                      (counts.second_wrong_only + counts.both_wrong) / n,
-                      counts.both_wrong / n) if n else {})
-    names = ("agent_error", "monitor_error", "joint_error", "phi", "jaccard",
-             "p_monitor_given_agent", "p_agent_given_monitor")
+    dep = paired_dependence((counts.neither_wrong, counts.second_wrong_only,
+                             counts.first_wrong_only, counts.both_wrong))
     aliases = {"phi": "error_correlation", "jaccard": "error_overlap"}
-    result = {aliases.get(k, k): float(dep[k]) if n and math.isfinite(dep[k]) else None
-              for k in names}
+    result = {aliases.get(k, k): value for k, value in dep.items()}
     return PairMetrics(**result, matched=counts.matched, labeled=n,
                        disagreement=counts.disagreement / counts.matched if counts.matched else None,
                        same_wrong_answer=counts.same_wrong_answer / n if n else None)
@@ -239,7 +234,7 @@ def aggregate_round(contract: RoundContract, payloads: Iterable[str | bytes], *,
                     or {"schema_version", "missing_policy"} - decoded["contract"].keys()):
                 raise ValueError("missing schema version or missing-label policy")
             summary = SiteSummary.model_validate(decoded)
-        except ValueError:
+        except (ValueError, RecursionError):
             raise ValueError("invalid site summary payload") from None
         if summary.contract != contract:
             raise ValueError("submission does not match the round contract")

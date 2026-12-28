@@ -62,6 +62,18 @@ def test_persistent_budget_and_retry(tmp_path):
     assert reopened.release("query-1", rows, microepsilon=400_000) == first
 
 
+def test_existing_handle_rejects_replaced_ledger(tmp_path):
+    account = ledger(tmp_path)
+    path = tmp_path / "ledger.sqlite"
+    path.rename(tmp_path / "old.sqlite")
+    replacement = ledger(tmp_path)
+    assert replacement.budget().spent_microepsilon == 0
+    with pytest.raises(RuntimeError, match="ledger unavailable or changed"):
+        account.budget()
+    with pytest.raises(RuntimeError, match="ledger unavailable or changed"):
+        account.release("query", patients(), microepsilon=1)
+
+
 def test_released_statistics_depend_only_on_noisy_counts(tmp_path, monkeypatch):
     account = ledger(tmp_path)
     monkeypatch.setattr(privacy, "_mechanism", lambda epsilon: lambda cells: [-3, 5, 2, 1])

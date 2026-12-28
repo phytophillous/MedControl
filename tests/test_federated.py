@@ -187,6 +187,35 @@ def test_malformed_site_payloads(contract, sites):
                       payload.replace('"missing_policy":"both_present_and_labeled",', "")):
         with pytest.raises(ValueError, match="invalid site"):
             aggregate_round(contract, [malformed], allow_partial=True)
+    with pytest.raises(ValueError, match="invalid site"):
+        aggregate_round(contract, ["[" * 2000 + "]" * 2000], allow_partial=True)
+
+
+def test_directional_metrics_follow_contract_order(contract, sites):
+    forward = aggregate_round(contract, serialized(contract, sites))
+    reversed_contract = contract.model_copy(update={"first": contract.second, "second": contract.first})
+    reverse = aggregate_round(reversed_contract, serialized(reversed_contract, sites))
+    assert reverse.counts.first_wrong_only == forward.counts.second_wrong_only
+    assert reverse.counts.second_wrong_only == forward.counts.first_wrong_only
+    assert reverse.metrics.agent_error == forward.metrics.monitor_error
+    assert reverse.metrics.monitor_error == forward.metrics.agent_error
+    assert reverse.metrics.p_monitor_given_agent == forward.metrics.p_agent_given_monitor
+    assert reverse.metrics.p_agent_given_monitor == forward.metrics.p_monitor_given_agent
+    assert reverse.metrics.error_correlation == forward.metrics.error_correlation
+    assert reverse.metrics.error_overlap == forward.metrics.error_overlap
+
+
+def test_large_imbalanced_counts_remain_defined(contract):
+    from medcontrol.federated import PairCounts, SiteSummary
+    n = 10**18
+    values = dict.fromkeys(PairCounts.model_fields, 0)
+    values.update(union_cases=n, matched=n, labeled=n, neither_wrong=1,
+                  both_wrong=n-1, same_wrong_answer=n-1)
+    summary = SiteSummary(contract=contract, site=contract.expected_sites[0],
+                          counts=PairCounts(**values))
+    report = aggregate_round(contract, [summary.model_dump_json()], allow_partial=True)
+    assert report.metrics.error_correlation == 1
+    assert report.metrics.error_overlap == 1
 
 
 def test_local_input_is_validated(contract, sites):
