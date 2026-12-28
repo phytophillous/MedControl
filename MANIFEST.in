@@ -1,0 +1,17 @@
+include README.md LICENSE CITATION.cff CHANGELOG.md CONTRIBUTING.md THIRD_PARTY.md
+include requirements-*.txt
+include .streamlit/config.toml
+graft app
+graft benchmarks
+graft configs
+graft dashboard
+graft docs
+graft examples
+graft experiments
+graft figures
+graft results
+graft scripts
+graft tests
+include data/real_*.csv
+prune data/cache
+global-exclude __pycache__ *.py[cod]

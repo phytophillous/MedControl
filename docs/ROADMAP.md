@@ -54,8 +54,9 @@ The [M1–M4 integration audit](M1_M4_AUDIT.md) is complete for the synthetic re
 
 ### M8 — Study evidence and release review (1–3, 15–22)
 
-- [ ] Maintain separate protocols and evidence records for the four studies below. Distinguish synthetic tests, external cohorts and independent review. Document unavailable evidence and avoid novelty claims without literature review.
-- [ ] Check third-party rights, dependency scans, platform CI, clean package installation and reproducibility. Record release blockers and keep publication separate.
+- [x] Maintain separate protocol links and [evidence records](RESEARCH_EVIDENCE.md) for the four studies below. Distinguish synthetic tests, external cohorts and independent review. Document unavailable evidence and avoid unsubstantiated novelty claims.
+- [x] Complete local scientific and technical release review, document rights and dependency findings, and prepare the research release candidate. See [release review](RELEASE_REVIEW.md).
+- [ ] Complete hosted cross-platform CI, recheck the open dependency advisory and confirm remaining attribution before stable publication.
 
 At each milestone run targeted tests, the complete available suite and medcontrol verify. Compare protected assets to v1.0.0, update DEVELOPMENT.md with results and limitations, and commit reviewable changes separately.
 
@@ -66,4 +67,4 @@ At each milestone run targeted tests, the complete available suite and medcontro
 3. Validate temporal and site shift on licensed, patient-separated MRI and vascular cohorts. Verify PyTorch and MONAI runtime adapters. Add independently adjudicated structured language tasks, then histopathology.
 4. Evaluate authenticated multi-site transport, secure sums and dropout behavior using an audited provider. Compare utility and communication under documented privacy accounting. Review key management and conduct repeated resource measurements.
 
-Before public release, resolve dashboard photo rights, independently review derivations and permissions, run CI across platforms and inspect dependency findings. Research preview only.
+Before public release, review the remaining attribution and dependency items in the release review and run CI across platforms. Research preview only.

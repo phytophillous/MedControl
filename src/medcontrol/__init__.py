@@ -1,5 +1,5 @@
 """MedControl research tools for reliability and budget-constrained oversight."""
-__version__ = "2.0.0a1"
+__version__ = "2.0.0rc1"
 
 from .sdk import MedControl
 

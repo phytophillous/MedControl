@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "MedControl: Budget-Constrained AI Control Under Correlated Failures in Medical Imaging Agents"
+title: "MedControl: Research Framework for Medical AI Reliability and Budget-Constrained Human Oversight"
 type: software
 authors:
   - family-names: Ostadtaghizadeh
     given-names: Arefeh
-version: 1.0.0
-date-released: 2026-12-26
+version: 2.0.0rc1
+repository-code: "https://github.com/phytophillous/MedControl"
 license: MIT

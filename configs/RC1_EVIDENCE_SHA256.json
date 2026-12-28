@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "files": {
+    "benchmarks/demo.json": "45739e199035aeac58b8673ab8a0acc025f24ab385c4253ef6aef3456fcb41ce",
+    "benchmarks/m1_demo_bundle.json": "f3d5b20cbfd0b29bf95c8bf5a85ab06e0cf25ef3f0d752e071599be2e3b21b40",
+    "benchmarks/m2_secure_demo.json": "2185a55f706c4281e9a5c6cf490e174c2101934b14c8b67e4c0eea62076bbd6b",
+    "benchmarks/m3_dp_utility.json": "6388860d9b0d43bb88ac2d9d7dcf20d647fe11c4ebbb83048fed2b1000448b9e",
+    "benchmarks/m5_synthetic_report.json": "0cd95c637694a82e81d3b1ffda53653a9a0dcc6a277ff65e794e55d9f23bdc79",
+    "benchmarks/m6_mri_edit_agreement.json": "321cadd69dfe3a4408f41104263c1f511d6cb32e9d44a16ba4174a796da94e35",
+    "benchmarks/pqc_m4.json": "2e2b421a2351887597c9be32075ce8be667a38c7325bed5955af814eb926b7ff",
+    "configs/LOCK.json": "4250deca6a8501454fd5a948da68d6657bd610416498dd95672b1048dad1e957",
+    "configs/M5_LOCK.json": "010007f41874f8f0f8a52b4449967f944998f61c4d1f9c72d7ea61f1523beb31",
+    "configs/M6_LOCK.json": "db31bbfda676b21038bc4001996058a38ba82edcbe9755299ca7e2e9ea6ea730",
+    "configs/REAL_LOCK.json": "7b657dd3ac5d24931879103e91481268755042bcbb839d154ae129010fd24b6a",
+    "data/real_development.csv": "7afa42d6357869a3417715d400b18b31114643dbffd995a0f296c99ee2bf5e1a",
+    "data/real_test.csv": "6a7a162611524db8dee62edf78211ffc7088f35710e3746c22a5101252a91c40",
+    "results/example_traces.jsonl": "e0e85eac1838055c5cd360842262109eef4abf5199ad799e9f128566a9ee4a43",
+    "results/gate_panel.csv": "77a1205902ed38cf49a8306cbe296498fff5c1db6114c0476b97e5bc86266d9e",
+    "results/locked_comparisons.csv": "913f07c873d9b1011f0ee5f80c15e78b0d74faaa1f13a0dc1f84d0a349f6a739",
+    "results/locked_metrics.csv": "ca551707c97de0d6c099747ccf692653713849e6ba79ed6f53af29d1e3c6f957",
+    "results/manifest.json": "be766a4e58deaad9ad6008b8ccba00a8eb360d563733f7f877d0d092a1fe491d",
+    "results/pilot_corrected.json": "6cfa6e8ad1db4672c02dc36136e4a970f570dc8da27c5ac530ed2d3909e84842",
+    "results/real/comparisons.csv": "4652c37f259fa3994a545c30c6101e12ce30dd3e83f2c6f9f444766d1f7d009e",
+    "results/real/dependence.csv": "960230a1a9670d74c2b763789d6b9e78db003d9beacadd152af61452920f9ea4",
+    "results/real/info.json": "e2e4540211f0b53d613eda9be3ec57ec468f46f0da4f9a1e26734c36d97ab5dd",
+    "results/real/risks.csv": "b242a7326e86de18d6ac4b834896a89ee954656a56b5f5a9da5baf3a6e555507",
+    "results/stress_grid.csv": "26db25461a7203c8e4a1f3c299d2b85bf3030ed8a2de97ce0833762668e166ba"
+  }
+}

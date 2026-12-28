@@ -1,6 +1,15 @@
 # Changelog
 
-## 2.0.0a1 (unreleased)
+## 2.0.0rc1 (unreleased research candidate)
+
+* Rechecked the preserved studies and clarified the limits of the label-noise sensitivity calculation and disagreement formulas.
+* Fixed local review history identity for reordered eligible drafts and added a regression test.
+* Added study evidence and release review records, updated attribution and citation metadata, and prepared installable distribution artifacts.
+* Added synthetic multi-site evaluation, optional encrypted aggregation, privacy accounting and authenticated post-quantum communication experiments.
+* Added a locked synthetic cost-aware oversight and shift study, and public MRI AI-to-QA agreement evaluation with optional imaging adapters.
+* Integrated research reports, reliability and local/team review workspaces with scoped API access, bounded retention and feedback exports.
+
+## 2.0.0a1 (development preview)
 
 Added versioned classification inputs, adapters, paired reliability analysis and a local SDK.
 Added cost-constrained queues, feedback, shift diagnostics, external imaging metrics,

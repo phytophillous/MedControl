@@ -1,6 +1,8 @@
 # MedControl
 
-**2.0 research preview** · Evaluate classification outputs from multiple models and study how errors interact under limited review. For researchers and engineers using synthetic or approved public data. Clinicians can inspect research scenarios. No autonomous diagnosis or clinically validated allocation rules.
+**2.0.0rc1 research release candidate** · Evaluate outputs from multiple models and study how errors interact under limited review. For researchers and engineers using synthetic or approved public data. Clinicians can inspect research scenarios. No autonomous diagnosis or clinically validated allocation rules.
+
+The framework evaluates and monitors reliability, calibration, disagreement and shift; compares constrained human-review policies; and provides optional distributed evaluation, privacy and cryptographic research prototypes. Imaging adapters support task-specific metrics for external segmentation, detection and structured findings. See the [evidence record](docs/RESEARCH_EVIDENCE.md) and [release review](docs/RELEASE_REVIEW.md) for verified scope and outstanding validation.
 
 From a checkout with Python 3.11 or newer, run `python -m pip install -e ".[dev]"`.
 
@@ -119,7 +121,7 @@ The agent's draft and summary are untrusted. The monitor is fallible and may rep
 
 One review of a draft that is wrong with probability `p` removes `p s - (1 - p) f` errors on average, where `s` is the chance of a fix and `f` the chance of breaking a correct draft. Reviewing the largest gains first is optimal for equal costs, fixed `k` and additive loss.
 
-With agent error rate `a`, monitor error rate `b` and joint error rate `j`, a disagreement alert fires at rate `a + b - 2j` and is right with probability `(a - j) / (a + b - 2j)`. In a tight queue, more overlap hurts if `b > a`, does nothing if `b = a` and helps if `b < a`. In a loose queue it always hurts. Above `j* = a (1 - a - b) / (1 - 2a)` alerts are worse than random review.
+With agent error rate `a`, monitor error rate `b`, joint error rate `j` and unconditional same-wrong-answer probability `u`, disagreement has probability `a + b - j - u` and precision `(a - u) / (a + b - j - u)` when the denominator is positive. For binary outcomes or identical joint errors, `u = j`. In that special case, under the assumptions in [MATHEMATICS.md](docs/MATHEMATICS.md), more overlap in a tight queue hurts if `b > a`, has no effect if `b = a` and helps if `b < a`. For a useful review and a loose queue, the stated harm result assumes `a + b < 1` and review fraction `q < 1`. The crossover `j* = a (1 - a - b) / (1 - 2a)` applies for `a < 0.5` and a feasible joint error rate with defined alert precision.
 
 ## Protocols
 
@@ -206,7 +208,7 @@ An internal critical review with open points is in [docs/REVIEW.md](docs/REVIEW.
 
 ## Ethics
 
-The only patient data are public, de-identified X-rays that NIH released without restrictions on use. There is no hospital connection and no clinical action. Please cite the NIH source when you use them. Error weights are not clinical severities. The simulator describes failures of oversight at an abstract level and contains no method for bypassing real safeguards. Do not cite it as evidence that a clinical AI product is safe or unsafe.
+The preserved 1.0 study redistributes approved public NIH X-rays and dataset-specific keys. The 2.0 MRI study redistributes aggregate agreement statistics only. There is no hospital connection and no clinical action. Please cite the relevant data providers. Error weights are not clinical severities. The simulator describes failures of oversight at an abstract level and contains no method for bypassing real safeguards. Do not cite it as evidence that a clinical AI product is safe or unsafe.
 
 ## Documentation
 

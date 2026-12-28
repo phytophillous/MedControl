@@ -50,7 +50,7 @@ All signs were as predicted.
 
 ## Read this before using the numbers
 
-* **Labels are not the truth.** Software took them from radiology reports. The dataset authors expect more than 90% accuracy. A wrong label makes both models look wrong together. To explain the whole excess overlap, 19% to 26% of label pairs would have to be wrong, with both models right each time. Two labels at 90% accuracy would be wrong in about 19% of pairs, so label error may explain a large part of it. It cannot be separated here.
+* **Reference-label uncertainty.** Software took labels from radiology reports. The frozen sensitivity calculation asks how many pairs would need to be mislabeled, with both models truly correct, to account for all excess joint error. The required fractions are 25.9%, 23.5% and 18.7%. However, only 269, 231 and 167 of 1,424 pairs have identical wrong predictions (18.9%, 16.2% and 11.7%). Thus this particular hypothetical mechanism cannot account for all excess joint error. Other label-error mechanisms and dependence remain unidentified; neither true error independence nor training causation can be established. The original calculation and results are preserved. The same-wrong column above is conditional on both models being wrong; the SDK also reports unconditional quantities.
 * **Performance fell from development to test.** The agent's error rate went from 17.5% to 34.1%. The official test split holds more effusion (14.4% of images against 8.1%), and thresholds were fixed on development patients.
 * **These are older image classifiers, not agents.** AUC for effusion on test images was 0.73 to 0.81. Their mistakes are ordinary, not strategic.
 * **The second look is a mirrored image**, a simple stand-in for an agent's self-check.

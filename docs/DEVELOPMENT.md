@@ -1,5 +1,9 @@
 # Development checks
 
+## M8A and M8B — Research release candidate
+
+Windows Python 3.11.4, full optional environment. 349 tests passed in 101.25 seconds with the existing Starlette TestClient deprecation warning. Original two locks and all six outputs verified; M5 separate lock and M6 result-lock test passed. `pip check` succeeded. The independent AI review reproduced saved real-case results and identified two scientific interpretation caveats and an order-sensitive review-history bug; the documentation and queue identity were corrected. The release evidence manifest adds retrospective output digests without changing study locks. The fresh dependency scan retains the one known Pillow advisory. See [release review](RELEASE_REVIEW.md) and [research evidence](RESEARCH_EVIDENCE.md) for limitations.
+
 ## M7 — Dashboard, scoped local API and review sessions
 
 Windows, Python 3.11.4. All 348 tests passed in 119.93 seconds, including eight new SDK, API, local review history and dashboard cases. The ten focused app tests passed. pip check succeeded. Both original locks and six outputs matched; M5 verified separately and the M6 report-lock regression passed. The protected original research files and standalone dashboard remain unchanged. The existing Starlette TestClient deprecation warning remains.
