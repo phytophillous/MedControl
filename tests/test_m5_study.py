@@ -1,4 +1,6 @@
 from pathlib import Path
+from hashlib import sha256
+import json
 
 import numpy as np
 import pytest
@@ -14,6 +16,20 @@ CONFIG = Path("configs/m5_synthetic.json")
 
 def test_frozen_m5_manifest():
     verify_study_lock(CONFIG,"configs/M5_LOCK.json")
+
+
+def test_study_lock_rejects_modified_file(tmp_path):
+    configs = tmp_path / "configs"
+    configs.mkdir()
+    config = configs / "toy.json"
+    config.write_text("original",encoding="utf-8")
+    lock = configs / "M5_LOCK.json"
+    lock.write_text(json.dumps({"version":1,"files":{
+        "configs/toy.json":sha256(b"original").hexdigest()}}),encoding="utf-8")
+    verify_study_lock(config,lock)
+    config.write_text("changed",encoding="utf-8")
+    with pytest.raises(ValueError,match="changed"):
+        verify_study_lock(config,lock)
 
 
 def test_hidden_intervention_preserves_observable_detector_inputs():

@@ -1,5 +1,11 @@
 # Development checks
 
+## M5 — Intelligent oversight and robustness
+
+Windows, Python 3.11.4. All 325 tests passed in 101.57 seconds, including thirteen new allocation, leakage, reproducibility, lock and synthetic study tests. pip check succeeded. Both original locks and all six outputs verified; the new M5 lock verified separately. Protected v1.0.0 assets are unchanged. The existing Starlette TestClient deprecation warning remains.
+
+The prespecified synthetic study ran 550 summary comparisons across 24 independent batches per condition with fixed development and calibration streams. Independent AI review matched 30 sampled MILP objectives to an independent dynamic-programming oracle within 1e-8. Full fitted MILP reduced expected error versus random at budget 16 in all five synthetic conditions, though matched greedy intervals included zero and quality shift favored greedy on the realized panel. The stationary alarm experiment found substantial horizon-level false alarms, and the observable detectors were not reliable indicators of hidden error changes. See M5_RESULTS.md and the machine-readable summary. External clinical and site validation remain open.
+
 ## M1–M4 integration audit
 
 Windows, Python 3.11.4. All 312 tests passed in 76.07 seconds, including eight new regression cases and the cross-module synthetic test. Both original locks and six outputs verified; protected research assets match v1.0.0. The previously observed Starlette warning remains. pip check succeeded. pip-audit found one known vulnerability in Pillow 13.0.0 with no listed patched release. See [the audit report](M1_M4_AUDIT.md) for reproductions, numerical checks, fixes, performance measurements and remaining limitations.

@@ -36,8 +36,9 @@ Local data protection and an optional BFV encrypted-sum prototype are implemente
 
 The [M1–M4 integration audit](M1_M4_AUDIT.md) is complete for the synthetic research preview. The audit retains the outstanding external security and validation items above and records one open Pillow dependency advisory.
 
-- [ ] Compare the current four-cell ranking and greedy allocation against fitted policies and cost-aware optimization. Lock independent development and test splits. Test leakage, capacity, reviewer heterogeneity and sensitivity to budgets.
-- [ ] Evaluate paired intervals, ablations, false alarms and detection delays under known shifts. Separate observed changes from causal explanations.
+- [x] Compare the current four-cell ranking and greedy allocation against fitted policies and cost-aware optimization. Lock independent development and test splits. Test leakage, capacity, reviewer heterogeneity and sensitivity to budgets.
+- [x] Evaluate paired intervals, ablations, false alarms and detection delays under known synthetic shifts. Separate observed changes from causal explanations.
+- [ ] Validate external hospital, device and temporal shifts with appropriately licensed, patient-separated cohorts and independent reference labels. See [M5 results](M5_RESULTS.md).
 
 ### M6 — Imaging and structured outputs (4, 9, 16)
 
