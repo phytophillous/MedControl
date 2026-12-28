@@ -13,12 +13,16 @@ app = create_app({os.environ["MEDCONTROL_TOKEN"]: "researcher"}, audit=print)
 uvicorn.run(app, host="127.0.0.1", access_log=False)
 ```
 
-Send Authorization Bearer credentials on every request including /openapi.json and /docs. Use an authenticated HTTP client or a local proxy that injects credentials. Readers have GET access within the same team. Researchers can POST. Only use synthetic data. Resources persist in process memory until shutdown. There is no tenant isolation. The audit callback receives method, role, route template and status. Default input limit is 1 MB.
+Send Authorization Bearer credentials on every request including /openapi.json and /docs. The API accepts legacy reader/researcher role strings for one default team, or `TeamGrant(team_id=..., role=...)` for independent team scopes. Readers may access own-team aggregate reports and experiment settings, researchers may create and evaluate resources, and reviewers may access and record feedback in their own team's review queues. Reader credentials do not expose case-level review data. Only use synthetic or approved public data. Resources expire at a fixed retention time (default 3,600 seconds) and are stored only in process memory, with a default global cap of 100 resources. The audit callback receives method, role, route template and status. Default input limit is 1 MB and actual incoming bytes are bounded. See [research workspaces](M7_WORKSPACE.md) for example launch commands.
 
 1. POST /models registers standalone agent_id, model_version and role metadata. Prediction records remain self-contained.
 2. POST /datasets accepts an object with source and rows, returning id.
 3. POST /experiments accepts dataset_id and bins. GET /experiments/{id} returns that configuration.
 4. POST /evaluations accepts experiment_id. GET /reports/{id} returns the resulting aggregate evaluation.
+5. POST /federated/evaluations accepts contract, payloads (serialized site summaries) and optional allow_partial; POST /benchmarks/evaluations accepts a validated Submission. Both return report IDs.
+6. POST /reviews accepts dataset_id, label, agent, monitor, budget, optional policy and seed. GET /reviews/{id} returns status; GET /reviews/{id}/next returns revision, item and class count. POST /reviews/{id}/feedback accepts revision and a Feedback object. A stale revision yields HTTP 409. GET /reviews/{id}/history and /export return feedback independently of original predictions.
+
+Unknown or out-of-team resources return HTTP 404. Forbidden roles return 403, missing credentials 401, invalid inputs 422, and excessive request bodies 413. Session capacity exhaustion returns 429. Review decisions use opaque review aliases and preserve the original dataset and reference labels.
 
 ## Python
 

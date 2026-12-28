@@ -1,0 +1,43 @@
+{
+  "contract": {
+    "schema_version": 1,
+    "round_id": "example-1",
+    "task": "synthetic",
+    "endpoint": "target",
+    "first": {
+      "agent_id": "draft",
+      "model_version": "1",
+      "role": "agent"
+    },
+    "second": {
+      "agent_id": "monitor",
+      "model_version": "1",
+      "role": "monitor"
+    },
+    "class_mapping": [
+      "negative",
+      "positive"
+    ],
+    "reference_definition": "synthetic ground truth",
+    "missing_policy": "both_present_and_labeled",
+    "expected_sites": [
+      {
+        "site_id": "site-1",
+        "cohort_id": "synthetic-1"
+      },
+      {
+        "site_id": "site-2",
+        "cohort_id": "synthetic-2"
+      },
+      {
+        "site_id": "site-3",
+        "cohort_id": "synthetic-3"
+      }
+    ]
+  },
+  "payloads": [
+    "{\"contract\":{\"schema_version\":1,\"round_id\":\"example-1\",\"task\":\"synthetic\",\"endpoint\":\"target\",\"first\":{\"agent_id\":\"draft\",\"model_version\":\"1\",\"role\":\"agent\"},\"second\":{\"agent_id\":\"monitor\",\"model_version\":\"1\",\"role\":\"monitor\"},\"class_mapping\":[\"negative\",\"positive\"],\"reference_definition\":\"synthetic ground truth\",\"missing_policy\":\"both_present_and_labeled\",\"expected_sites\":[{\"site_id\":\"site-1\",\"cohort_id\":\"synthetic-1\"},{\"site_id\":\"site-2\",\"cohort_id\":\"synthetic-2\"},{\"site_id\":\"site-3\",\"cohort_id\":\"synthetic-3\"}]},\"site\":{\"site_id\":\"site-1\",\"cohort_id\":\"synthetic-1\"},\"counts\":{\"union_cases\":2,\"matched\":2,\"labeled\":2,\"excluded\":0,\"first_only\":0,\"second_only\":0,\"missing_first_reference\":0,\"missing_second_reference\":0,\"missing_both_references\":0,\"missing_either_reference\":0,\"neither_wrong\":1,\"second_wrong_only\":0,\"first_wrong_only\":0,\"both_wrong\":1,\"disagreement\":0,\"same_wrong_answer\":1}}",
+    "{\"contract\":{\"schema_version\":1,\"round_id\":\"example-1\",\"task\":\"synthetic\",\"endpoint\":\"target\",\"first\":{\"agent_id\":\"draft\",\"model_version\":\"1\",\"role\":\"agent\"},\"second\":{\"agent_id\":\"monitor\",\"model_version\":\"1\",\"role\":\"monitor\"},\"class_mapping\":[\"negative\",\"positive\"],\"reference_definition\":\"synthetic ground truth\",\"missing_policy\":\"both_present_and_labeled\",\"expected_sites\":[{\"site_id\":\"site-1\",\"cohort_id\":\"synthetic-1\"},{\"site_id\":\"site-2\",\"cohort_id\":\"synthetic-2\"},{\"site_id\":\"site-3\",\"cohort_id\":\"synthetic-3\"}]},\"site\":{\"site_id\":\"site-2\",\"cohort_id\":\"synthetic-2\"},\"counts\":{\"union_cases\":3,\"matched\":3,\"labeled\":2,\"excluded\":1,\"first_only\":0,\"second_only\":0,\"missing_first_reference\":1,\"missing_second_reference\":1,\"missing_both_references\":1,\"missing_either_reference\":1,\"neither_wrong\":0,\"second_wrong_only\":1,\"first_wrong_only\":1,\"both_wrong\":0,\"disagreement\":3,\"same_wrong_answer\":0}}",
+    "{\"contract\":{\"schema_version\":1,\"round_id\":\"example-1\",\"task\":\"synthetic\",\"endpoint\":\"target\",\"first\":{\"agent_id\":\"draft\",\"model_version\":\"1\",\"role\":\"agent\"},\"second\":{\"agent_id\":\"monitor\",\"model_version\":\"1\",\"role\":\"monitor\"},\"class_mapping\":[\"negative\",\"positive\"],\"reference_definition\":\"synthetic ground truth\",\"missing_policy\":\"both_present_and_labeled\",\"expected_sites\":[{\"site_id\":\"site-1\",\"cohort_id\":\"synthetic-1\"},{\"site_id\":\"site-2\",\"cohort_id\":\"synthetic-2\"},{\"site_id\":\"site-3\",\"cohort_id\":\"synthetic-3\"}]},\"site\":{\"site_id\":\"site-3\",\"cohort_id\":\"synthetic-3\"},\"counts\":{\"union_cases\":4,\"matched\":3,\"labeled\":3,\"excluded\":1,\"first_only\":1,\"second_only\":0,\"missing_first_reference\":0,\"missing_second_reference\":0,\"missing_both_references\":0,\"missing_either_reference\":0,\"neither_wrong\":1,\"second_wrong_only\":0,\"first_wrong_only\":1,\"both_wrong\":1,\"disagreement\":1,\"same_wrong_answer\":1}}"
+  ]
+}

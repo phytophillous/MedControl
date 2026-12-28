@@ -15,7 +15,7 @@ print(results.report())
 
 [Installation](docs/INSTALLATION.md) · [SDK](docs/API_REFERENCE.md) · [Formats](docs/DATA_FORMATS.md) · [Methods](docs/RESEARCH_METHODOLOGY.md) · [Baseline audit](docs/AUDIT.md) · [Contributing](CONTRIBUTING.md)
 
-For interactive use install `python -m pip install -e ".[app]"` and run `streamlit run app/dashboard.py --server.address 127.0.0.1`. The workspace starts with two synthetic cases.
+For interactive use install `python -m pip install -e ".[app]"` and run `streamlit run app/dashboard.py --server.address 127.0.0.1`. The workspace starts with two synthetic cases. The three research workspaces provide model reliability, approved multi-site and benchmark reports, and local or team API review queues. See [Dashboard and local API](docs/M7_WORKSPACE.md).
 
 [Architecture](docs/ARCHITECTURE.md) · [Oversight](docs/OVERSIGHT.md) · [Benchmark submissions](docs/BENCHMARKING.md) · [Imaging](docs/IMAGING.md) · [Privacy and security](docs/PRIVACY_AND_SECURITY.md) · [Development checks](docs/DEVELOPMENT.md) · [Roadmap](docs/ROADMAP.md)
 

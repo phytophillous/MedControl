@@ -1,10 +1,13 @@
 """Local experiment facade. No model execution occurs on file import."""
+from __future__ import annotations
 import json
 import platform
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from itertools import combinations
 from pathlib import Path
+from collections.abc import Iterable
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -15,6 +18,13 @@ from .metrics import summarize
 from .reliability import classify, compare
 from .scenarios import Condition
 from .simulation import run
+
+if TYPE_CHECKING:
+    from .federated import RoundContract, RoundReport
+    from .evaluation import Submission
+    from .evaluation.detection import DetectionPanel
+    from .evaluation.findings import FindingPanel
+    from .review.workspace import Workspace
 
 
 @dataclass
@@ -101,3 +111,35 @@ class MedControl:
         """Use the original paired simulator and its optional fitted policy tables."""
         counts = run(condition, protocols, budget, seed, batches, tables)
         return {name: summarize(events) for name, events in counts.items()}
+
+    def aggregate_sites(self, contract: RoundContract, payloads: Iterable[str | bytes], *,
+                        allow_partial: bool = False) -> RoundReport:
+        """Pool explicit plaintext site summary messages under an agreed contract."""
+        from .federated import aggregate_round
+        return aggregate_round(contract,payloads,allow_partial=allow_partial)
+
+    def evaluate_benchmark(self, submission: Submission | dict) -> dict:
+        """Evaluate a task-specific submission with disjoint development and test panels."""
+        from .evaluation import Submission, evaluate_submission
+        return evaluate_submission(Submission.model_validate(submission))
+
+    def review_workspace(self, experiment: Experiment, label: str, agent: str,
+                         monitor: str, budget: int, policy: str = "hybrid", seed: int = 0) -> Workspace:
+        """Build a local review queue without reference labels in routing."""
+        from .review.workspace import Workspace
+        return Workspace(experiment,label,agent,monitor,budget,policy,seed)
+
+    def evaluate_detection(self, panel: DetectionPanel, **options) -> dict:
+        """Evaluate externally supplied, class-specific detection boxes."""
+        from .evaluation.detection import evaluate_detection
+        return evaluate_detection(panel,**options)
+
+    def evaluate_findings(self, panel: FindingPanel) -> dict:
+        """Evaluate structured external findings with explicit abstention."""
+        from .evaluation.findings import evaluate_findings
+        return evaluate_findings(panel)
+
+    def evaluate_segmentation(self, reference, prediction, **options) -> dict:
+        """Evaluate external 3D outputs using explicit aligned spatial grids."""
+        from .integrations.imaging import evaluate_segmentation
+        return evaluate_segmentation(reference,prediction,**options)

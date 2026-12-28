@@ -1,0 +1,134 @@
+[
+  {
+    "patients": 20,
+    "epsilon": 0.1,
+    "delta": 0,
+    "repetitions": 2000,
+    "seed": 2027,
+    "median_relative_l1": 1.2,
+    "p95_relative_l1": 3.0,
+    "median_joint_error_distortion": 0.1,
+    "undefined_joint_error_fraction": 0.0135
+  },
+  {
+    "patients": 20,
+    "epsilon": 0.5,
+    "delta": 0,
+    "repetitions": 2000,
+    "seed": 2027,
+    "median_relative_l1": 0.35,
+    "p95_relative_l1": 0.7,
+    "median_joint_error_distortion": 0.06,
+    "undefined_joint_error_fraction": 0.0
+  },
+  {
+    "patients": 20,
+    "epsilon": 1.0,
+    "delta": 0,
+    "repetitions": 2000,
+    "seed": 2027,
+    "median_relative_l1": 0.15,
+    "p95_relative_l1": 0.35,
+    "median_joint_error_distortion": 0.03636363636363635,
+    "undefined_joint_error_fraction": 0.0
+  },
+  {
+    "patients": 20,
+    "epsilon": 2.0,
+    "delta": 0,
+    "repetitions": 2000,
+    "seed": 2027,
+    "median_relative_l1": 0.05,
+    "p95_relative_l1": 0.15,
+    "median_joint_error_distortion": 0.004761904761904773,
+    "undefined_joint_error_fraction": 0.0
+  },
+  {
+    "patients": 100,
+    "epsilon": 0.1,
+    "delta": 0,
+    "repetitions": 2000,
+    "seed": 2027,
+    "median_relative_l1": 0.34,
+    "p95_relative_l1": 0.68,
+    "median_joint_error_distortion": 0.06666666666666665,
+    "undefined_joint_error_fraction": 0.0
+  },
+  {
+    "patients": 100,
+    "epsilon": 0.5,
+    "delta": 0,
+    "repetitions": 2000,
+    "seed": 2027,
+    "median_relative_l1": 0.07,
+    "p95_relative_l1": 0.15,
+    "median_joint_error_distortion": 0.011764705882352941,
+    "undefined_joint_error_fraction": 0.0
+  },
+  {
+    "patients": 100,
+    "epsilon": 1.0,
+    "delta": 0,
+    "repetitions": 2000,
+    "seed": 2027,
+    "median_relative_l1": 0.03,
+    "p95_relative_l1": 0.07,
+    "median_joint_error_distortion": 0.006796116504854358,
+    "undefined_joint_error_fraction": 0.0
+  },
+  {
+    "patients": 100,
+    "epsilon": 2.0,
+    "delta": 0,
+    "repetitions": 2000,
+    "seed": 2027,
+    "median_relative_l1": 0.01,
+    "p95_relative_l1": 0.03,
+    "median_joint_error_distortion": 0.000990099009900991,
+    "undefined_joint_error_fraction": 0.0
+  },
+  {
+    "patients": 1000,
+    "epsilon": 0.1,
+    "delta": 0,
+    "repetitions": 2000,
+    "seed": 2027,
+    "median_relative_l1": 0.036,
+    "p95_relative_l1": 0.077,
+    "median_joint_error_distortion": 0.006366242698250653,
+    "undefined_joint_error_fraction": 0.0
+  },
+  {
+    "patients": 1000,
+    "epsilon": 0.5,
+    "delta": 0,
+    "repetitions": 2000,
+    "seed": 2027,
+    "median_relative_l1": 0.007,
+    "p95_relative_l1": 0.015,
+    "median_joint_error_distortion": 0.0012961116650049842,
+    "undefined_joint_error_fraction": 0.0
+  },
+  {
+    "patients": 1000,
+    "epsilon": 1.0,
+    "delta": 0,
+    "repetitions": 2000,
+    "seed": 2027,
+    "median_relative_l1": 0.003,
+    "p95_relative_l1": 0.008,
+    "median_joint_error_distortion": 0.0006979062811565268,
+    "undefined_joint_error_fraction": 0.0
+  },
+  {
+    "patients": 1000,
+    "epsilon": 2.0,
+    "delta": 0,
+    "repetitions": 2000,
+    "seed": 2027,
+    "median_relative_l1": 0.001,
+    "p95_relative_l1": 0.003,
+    "median_joint_error_distortion": 9.990009990010207e-05,
+    "undefined_joint_error_fraction": 0.0
+  }
+]

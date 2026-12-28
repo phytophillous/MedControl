@@ -1,5 +1,11 @@
 # Development checks
 
+## M7 — Dashboard, scoped local API and review sessions
+
+Windows, Python 3.11.4. All 348 tests passed in 119.93 seconds, including eight new SDK, API, local review history and dashboard cases. The ten focused app tests passed. pip check succeeded. Both original locks and six outputs matched; M5 verified separately and the M6 report-lock regression passed. The protected original research files and standalone dashboard remain unchanged. The existing Starlette TestClient deprecation warning remains.
+
+The final headless Chrome run exercised all three Streamlit workspaces, team feedback through the local FastAPI service, reconnecting from a separate browser client, a 390-pixel viewport, and the original standalone HTML app. No page errors were recorded. Playwright 1.66.1 was installed in a separate test environment. The main work used Sol Medium, with a final read-only Astra review identifying port-scoped credential reuse, oversized workloads and a model-version drift caveat. The corrections and revised browser checks passed. Team sessions use process-local retention and externally supplied grants; remote production identity, secure transport and persistent database infrastructure remain outside this research preview. See M7_WORKSPACE.md.
+
 ## M6 — Multimodal imaging and structured findings
 
 Windows, Python 3.11.4. The complete suite ran 339 tests successfully in 117.43 seconds with the existing Starlette TestClient deprecation warning. The newly added M6 report-lock test was collected after that run and passed separately, for 340 distinct passing tests. The 16 focused imaging and multimodal cases passed in 11.80 seconds. Both original locks and all six outputs verified; the M5 lock and new M6 report lock verified. Protected v1.0.0 assets are unchanged.

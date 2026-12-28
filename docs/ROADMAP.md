@@ -48,8 +48,9 @@ The [M1–M4 integration audit](M1_M4_AUDIT.md) is complete for the synthetic re
 
 ### M7 — Research workspaces and API (7, 12–15, 17)
 
-- [ ] Connect approved multi-site summaries and benchmarks to the SDK and dashboard. Test isolated roles, feedback history, export and retention across sessions.
-- [ ] Test API limits, errors and authorization. Exercise all three workspaces in a browser and verify the original standalone dashboard separately.
+- [x] Connect approved multi-site summaries and benchmarks to the SDK and dashboard. Test isolated roles, feedback history, export and retention across sessions.
+- [x] Test API limits, errors and authorization. Exercise all three workspaces in a browser and verify the original standalone dashboard separately.
+- [ ] Remote production authentication, durable storage and independent privacy/security review remain release and deployment work. See [M7 research workspaces](M7_WORKSPACE.md).
 
 ### M8 — Study evidence and release review (1–3, 15–22)
 

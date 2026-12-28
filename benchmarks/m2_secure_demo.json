@@ -1,0 +1,73 @@
+{
+  "contract": {
+    "schema_version": 1,
+    "round_id": "example-1",
+    "task": "synthetic",
+    "endpoint": "target",
+    "first": {
+      "agent_id": "draft",
+      "model_version": "1",
+      "role": "agent"
+    },
+    "second": {
+      "agent_id": "monitor",
+      "model_version": "1",
+      "role": "monitor"
+    },
+    "class_mapping": [
+      "negative",
+      "positive"
+    ],
+    "reference_definition": "synthetic ground truth",
+    "missing_policy": "both_present_and_labeled",
+    "expected_sites": [
+      {
+        "site_id": "site-1",
+        "cohort_id": "synthetic-1"
+      },
+      {
+        "site_id": "site-2",
+        "cohort_id": "synthetic-2"
+      },
+      {
+        "site_id": "site-3",
+        "cohort_id": "synthetic-3"
+      }
+    ]
+  },
+  "counts": {
+    "union_cases": 9,
+    "matched": 8,
+    "labeled": 7,
+    "excluded": 2,
+    "first_only": 1,
+    "second_only": 0,
+    "missing_first_reference": 1,
+    "missing_second_reference": 1,
+    "missing_both_references": 1,
+    "missing_either_reference": 1,
+    "neither_wrong": 2,
+    "second_wrong_only": 1,
+    "first_wrong_only": 2,
+    "both_wrong": 2,
+    "disagreement": 4,
+    "same_wrong_answer": 2
+  },
+  "metrics": {
+    "matched": 8,
+    "labeled": 7,
+    "agent_error": 0.5714285714285714,
+    "monitor_error": 0.42857142857142855,
+    "joint_error": 0.2857142857142857,
+    "error_correlation": 0.16666666666666666,
+    "error_overlap": 0.4,
+    "p_monitor_given_agent": 0.5,
+    "p_agent_given_monitor": 0.6666666666666666,
+    "disagreement": 0.5,
+    "same_wrong_answer": 0.2857142857142857
+  },
+  "participants": 3,
+  "site_ciphertext_bytes": 265654,
+  "aggregate_ciphertext_bytes": 88491,
+  "public_context_bytes": 134179
+}

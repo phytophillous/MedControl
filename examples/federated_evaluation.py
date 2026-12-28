@@ -5,7 +5,7 @@ from medcontrol.core.schemas import Model, Prediction
 from medcontrol.federated import RoundContract, SiteCohort, aggregate_round, summarize_site
 
 
-def main(secure: bool = False) -> None:
+def demo_cohorts():
     sites = tuple(SiteCohort(site_id=f"site-{i}", cohort_id=f"synthetic-{i}")
                   for i in range(1, 4))
     models = (Model(agent_id="draft", model_version="1"),
@@ -33,6 +33,11 @@ def main(secure: bool = False) -> None:
             if prediction is not None
         ]
         local_cohorts.append((site, rows))
+    return contract,local_cohorts
+
+
+def main(secure: bool = False) -> None:
+    contract,local_cohorts = demo_cohorts()
     if secure:
         from medcontrol.secure_aggregation import secure_round
         report = secure_round(contract, local_cohorts)
