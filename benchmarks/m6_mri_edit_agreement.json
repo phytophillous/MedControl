@@ -1,0 +1,212 @@
+{
+  "config": {
+    "study": "m6-bamf-aimi-brain-mr-edit-agreement-v1",
+    "record": "https://zenodo.org/records/13244892",
+    "archive": "brain-mr.zip",
+    "archive_md5": "61ea0e3e3bca0ed181421b92c7d51a64",
+    "license": "CC BY 4.0",
+    "dataset_version": "2.0.2",
+    "selection": "Validation True, reviewer role prefix rad, both explicit paired files present",
+    "estimand": "agreement with masks in corresponding radiologist-reviewed QA files linked as corrections",
+    "segments": [
+      "Necrosis",
+      "Edema",
+      "Enhancing Lesion"
+    ],
+    "seed": 7601,
+    "bootstrap_resamples": 5000
+  },
+  "archive_sha256": "ca0f1e23b07a287282e27ea1707fb07b36c5951ee450b406910652b5818c9ca5",
+  "qa_rows": 2164,
+  "eligible_radiologist_rows": 55,
+  "unique_eligible_patients": 55,
+  "explicit_pairs": 55,
+  "evaluated_pairs": 55,
+  "identical_pixel_data_pairs": 24,
+  "rejected": {},
+  "by_segment": {
+    "Necrosis": {
+      "evaluated": 55,
+      "missing_segment": 0,
+      "both_empty": 0,
+      "identical_masks": 40,
+      "qa_algorithm_tags": {
+        "SEMIAUTOMATIC": 55
+      },
+      "metrics": {
+        "dice": {
+          "defined": 55,
+          "undefined": 0,
+          "mean": 0.9624563869841051,
+          "median": 1.0,
+          "min": 0.1150070126227209,
+          "max": 1.0,
+          "mean_ci95": [
+            0.9147315018717822,
+            0.9959438428588637
+          ]
+        },
+        "iou": {
+          "defined": 55,
+          "undefined": 0,
+          "mean": 0.9548199871343949,
+          "median": 1.0,
+          "min": 0.06101190476190476,
+          "max": 1.0,
+          "mean_ci95": [
+            0.903310716549985,
+            0.992257257845293
+          ]
+        },
+        "hausdorff": {
+          "defined": 55,
+          "undefined": 0,
+          "mean": 2.3762897445660056,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 30.58678107873461,
+          "mean_ci95": [
+            1.1129486922831646,
+            3.9109275922230347
+          ]
+        },
+        "lesion_sensitivity": {
+          "defined": 55,
+          "undefined": 0,
+          "mean": 0.9861471861471861,
+          "median": 1.0,
+          "min": 0.5714285714285714,
+          "max": 1.0,
+          "mean_ci95": [
+            0.9645021645021644,
+            1.0
+          ]
+        }
+      }
+    },
+    "Edema": {
+      "evaluated": 55,
+      "missing_segment": 0,
+      "both_empty": 0,
+      "identical_masks": 28,
+      "qa_algorithm_tags": {
+        "SEMIAUTOMATIC": 55
+      },
+      "metrics": {
+        "dice": {
+          "defined": 55,
+          "undefined": 0,
+          "mean": 0.9738066491247764,
+          "median": 1.0,
+          "min": 0.5574151631447362,
+          "max": 1.0,
+          "mean_ci95": [
+            0.9521740313010967,
+            0.9909395770340924
+          ]
+        },
+        "iou": {
+          "defined": 55,
+          "undefined": 0,
+          "mean": 0.9574177253213342,
+          "median": 1.0,
+          "min": 0.386400264929904,
+          "max": 1.0,
+          "mean_ci95": [
+            0.9250508677405122,
+            0.9837364893243072
+          ]
+        },
+        "hausdorff": {
+          "defined": 55,
+          "undefined": 0,
+          "mean": 5.969111154374828,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 46.834086311414254,
+          "mean_ci95": [
+            3.4465147896208275,
+            8.96448775988422
+          ]
+        },
+        "lesion_sensitivity": {
+          "defined": 55,
+          "undefined": 0,
+          "mean": 0.9641915157456702,
+          "median": 1.0,
+          "min": 0.59375,
+          "max": 1.0,
+          "mean_ci95": [
+            0.9356703222958898,
+            0.9872593539738952
+          ]
+        }
+      }
+    },
+    "Enhancing Lesion": {
+      "evaluated": 53,
+      "missing_segment": 2,
+      "both_empty": 0,
+      "identical_masks": 30,
+      "qa_algorithm_tags": {
+        "AUTOMATIC": 53
+      },
+      "metrics": {
+        "dice": {
+          "defined": 53,
+          "undefined": 0,
+          "mean": 0.9536514598951671,
+          "median": 1.0,
+          "min": 0.3020882843707337,
+          "max": 1.0,
+          "mean_ci95": [
+            0.9143428692605389,
+            0.9845804989313152
+          ]
+        },
+        "iou": {
+          "defined": 53,
+          "undefined": 0,
+          "mean": 0.9328981241093358,
+          "median": 1.0,
+          "min": 0.17791754517623795,
+          "max": 1.0,
+          "mean_ci95": [
+            0.8837632305953139,
+            0.9738622428549282
+          ]
+        },
+        "hausdorff": {
+          "defined": 53,
+          "undefined": 0,
+          "mean": 8.497153511223662,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 78.77953392741234,
+          "mean_ci95": [
+            4.8387946454092,
+            12.844880503955919
+          ]
+        },
+        "lesion_sensitivity": {
+          "defined": 53,
+          "undefined": 0,
+          "mean": 0.8543992063022644,
+          "median": 1.0,
+          "min": 0.16666666666666666,
+          "max": 1.0,
+          "mean_ci95": [
+            0.7867689981889722,
+            0.9190726122175373
+          ]
+        }
+      }
+    }
+  },
+  "environment": {
+    "medcontrol": "2.0.0a1",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pydicom": "3.0.2"
+  }
+}

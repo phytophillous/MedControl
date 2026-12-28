@@ -18,6 +18,7 @@ dev = ["pytest>=8"]
 crypto = ["cryptography>=51,<52"]
 secure = ["tenseal==0.3.18"]
 dp = ["opendp==0.17.0"]
+imaging = ["torch>=2.15,<2.16", "monai==1.6.2", "nibabel==5.5.0", "pydicom==3.0.2"]
 app = ["fastapi>=0.169,<1", "uvicorn>=0.58,<1", "streamlit>=1.69,<2", "httpx>=0.29,<1"]
 real = ["torch>=2.2", "torchxrayvision>=1.2", "pyarrow>=15", "huggingface_hub>=0.23", "pillow>=10"]
 

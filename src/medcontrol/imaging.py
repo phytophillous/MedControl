@@ -41,6 +41,10 @@ def boxes(reference: list, prediction: list, threshold: float = .5) -> dict:
     """One class, descending confidence order, greedy one-to-one XYXY IoU matches."""
     if not 0 < threshold <= 1:
         raise ValueError("invalid IoU cutoff")
+    # Convert before subtraction/multiplication to avoid overflow in integer
+    # arrays (for example 512 x 512 pixels stored as int16).
+    reference = [np.asarray(x,dtype=np.float64) for x in reference]
+    prediction = [np.asarray(x,dtype=np.float64) for x in prediction]
     for x in [*reference,*prediction]:
         if len(x)!=4 or not np.isfinite(x).all() or x[0]>=x[2] or x[1]>=x[3]:
             raise ValueError("invalid box")

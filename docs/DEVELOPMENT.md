@@ -1,5 +1,13 @@
 # Development checks
 
+## M6 — Multimodal imaging and structured findings
+
+Windows, Python 3.11.4. The complete suite ran 339 tests successfully in 117.43 seconds with the existing Starlette TestClient deprecation warning. The newly added M6 report-lock test was collected after that run and passed separately, for 340 distinct passing tests. The 16 focused imaging and multimodal cases passed in 11.80 seconds. Both original locks and all six outputs verified; the M5 lock and new M6 report lock verified. Protected v1.0.0 assets are unchanged.
+
+The optional CPU imaging environment uses torch 2.15.0+cpu, MONAI 1.6.2, nibabel 5.5.0 and pydicom 3.0.2. Torch 2.16 was incompatible with MONAI's TorchScript imports and the earlier CPU version resolved the issue. Actual framework tests include native MONAI Dice/IoU comparisons. pip check succeeded. A separate pip-audit 2.10.1 scan of the ten new pinned imaging packages (base torch version 2.15.0 for advisory lookup) reported no known vulnerabilities; the earlier Pillow finding remains open. The optional imaging CI matrix is configured but has not run remotely.
+
+The pinned public BAMF-AIMI archive yielded 55 evaluated MRI prediction/QA pairs, with two missing Enhancing Lesion declarations. The independent AI reviewer reproduced the Dice means and verified geometric Hausdorff distances against a patient-space nearest-neighbor calculation. The archive is ignored by Git and only aggregated agreement results are retained. The corrected report distinguishes AI-conditioned reviewed files from independently adjudicated reference labels, and records the automatic algorithm tags in the Enhancing Lesion QA channels. Synthetic vascular and structured finding tests passed; the independently labeled vascular and real VLM evaluations remain open. See M6_IMAGING_RESULTS.md.
+
 ## M5 — Intelligent oversight and robustness
 
 Windows, Python 3.11.4. All 325 tests passed in 101.57 seconds, including thirteen new allocation, leakage, reproducibility, lock and synthetic study tests. pip check succeeded. Both original locks and all six outputs verified; the new M5 lock verified separately. Protected v1.0.0 assets are unchanged. The existing Starlette TestClient deprecation warning remains.

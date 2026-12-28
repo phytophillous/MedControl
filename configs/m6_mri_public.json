@@ -1,0 +1,13 @@
+{
+  "study": "m6-bamf-aimi-brain-mr-edit-agreement-v1",
+  "record": "https://zenodo.org/records/13244892",
+  "archive": "brain-mr.zip",
+  "archive_md5": "61ea0e3e3bca0ed181421b92c7d51a64",
+  "license": "CC BY 4.0",
+  "dataset_version": "2.0.2",
+  "selection": "Validation True, reviewer role prefix rad, both explicit paired files present",
+  "estimand": "agreement with masks in corresponding radiologist-reviewed QA files linked as corrections",
+  "segments": ["Necrosis", "Edema", "Enhancing Lesion"],
+  "seed": 7601,
+  "bootstrap_resamples": 5000
+}

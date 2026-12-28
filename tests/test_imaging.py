@@ -23,3 +23,6 @@ def test_detection():
     assert boxes([], []) == dict(tp=0,fp=0,fn=0)
     with pytest.raises(ValueError):
         boxes([[0,0,0,1]], [])
+    for dtype in (np.int16,np.uint16):
+        x = np.array([[0,0,512,512]],dtype=dtype)
+        assert boxes(x,x) == dict(tp=1,fp=0,fn=0)

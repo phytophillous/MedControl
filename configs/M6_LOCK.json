@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "archive_sha256": "ca0f1e23b07a287282e27ea1707fb07b36c5951ee450b406910652b5818c9ca5",
+  "files": {
+    "configs/m6_mri_public.json": "afdd885f80d3149a7a72dee057c7837325a9b6949303480640eb69f10a9a293e",
+    "src/medcontrol/evaluation/dicom_seg.py": "4831974fe54d8708cdaf971a470f7b2d958818e850ec03948cb2a73984c48036",
+    "src/medcontrol/imaging.py": "c194da7b4c1d0c1bb0bd8dc223b5ace8e50c90781282aa060391db0b21e31495",
+    "examples/m6_mri_edit_agreement.py": "c85db8ee99874b63220cfe6aa5874f5b9d1cc1686dccbbeb830852b0ba33f03a",
+    "src/medcontrol/statistics.py": "5095b7fbff9acfc938a8bf8d60d4b5996301946efa396c413809d3d9d72c2bdc",
+    "benchmarks/m6_mri_edit_agreement.json": "ef65b1293a0d260f4276e425a2d457bb1147100e0f742fe0d4d252603f1359ec"
+  }
+}

@@ -42,8 +42,9 @@ The [M1–M4 integration audit](M1_M4_AUDIT.md) is complete for the synthetic re
 
 ### M6 — Imaging and structured outputs (4, 9, 16)
 
-- [ ] Exercise actual optional PyTorch and MONAI outputs against known masks. Document spatial alignment and task-specific detection and structured language evaluation.
-- [ ] Begin with licensed brain MRI, then CTA/MRA. Record provenance, patient splits and external validation limits. Keep histopathology as a later extension.
+- [x] Exercise actual optional PyTorch and MONAI outputs against known masks. Document spatial alignment and task-specific detection and structured language evaluation.
+- [x] Evaluate linked public brain MRI AI and QA masks, record provenance and patient-level support, and exercise synthetic CTA/MRA geometry and detection. See [M6 imaging results](M6_IMAGING_RESULTS.md).
+- [ ] Evaluate licensed external CTA/MRA predictions on an appropriate independent cohort, independent MRI reference labels and actual structured vision-language output panels. Keep histopathology as a later extension.
 
 ### M7 — Research workspaces and API (7, 12–15, 17)
 
