@@ -1,6 +1,6 @@
-# MedControl 2.0.0rc1 release review
+# MedControl 2.0 release candidate review
 
-Local research candidate, 2026-12-28. This review covers M8A (scientific and technical audit) and M8B (documentation and packaging). Publication is a separate step. The preserved baseline is tagged `v1.0.0`.
+Local research candidate, 2026-12-28. This review covers M8A (scientific and technical audit), M8B (documentation and packaging) and the RC2 image and dependency follow-up. Publication is a separate step. The preserved baseline is tagged `v1.0.0`.
 
 ## Scientific and technical findings
 
@@ -18,6 +18,16 @@ Local research candidate, 2026-12-28. This review covers M8A (scientific and tec
 - The dashboard photograph matches the Pexels image CDN copy (1200 by 1800 pixels; resized RGB correlation 0.999875). The [Pexels License](https://www.pexels.com/license/) allows app use subject to its restrictions. The landing page returned HTTP 403; photographer attribution is from the owner-supplied filename. See [third-party material](../THIRD_PARTY.md) for all retained attribution and terms.
 - Fresh pip-audit scan of 62 pinned Windows non-imaging dependencies on 2026-12-28 reported one finding, no skipped dependencies. Pillow 13.0.0 has [CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9), a moderate ImageMath crash advisory with no patched release listed. No direct ImageMath calls were found. The pin remains open and CI must continue reporting the finding. The prior 10-package imaging-specific scan had zero findings. Dependency scans are limited to the versions and databases queried.
 
+### Follow-up review of images and Pillow
+
+The official Pexels license permits use in applications and makes photographer credit optional. The supplied credit and source URL are retained; the inability to inspect the photographer profile does not prevent app use under those terms. The 240 NIH thumbnails were checked against the exact sampled test image identifiers, and the project-generated plots and Research Lab screenshot were inventoried. See [third-party material](../THIRD_PARTY.md).
+
+Pillow's [upstream fix](https://github.com/python-pillow/Pillow/pull/10641) has been merged. The [official advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) still lists no patched release and [PyPI](https://pypi.org/project/pillow/) lists 13.0.0 as the latest published version at review time. The issue is limited to ImageMath integer division/modulo with particular operands. A source scan found no use of that API in MedControl or the installed Matplotlib, Streamlit, PyTorch, MONAI and pydicom Python sources. The only direct Pillow use in the repository is the preserved public-data download/thumbnail scripts, which use image decoding, conversion, resizing and saving. The API and research dashboard accept model records and aggregate data rather than image-processing requests.
+
+For the local research preview, retain the tested dependency and restrict usage to the approved inputs described in the existing threat model. The dependency vulnerability remains open and must remain visible in pip-audit and CI. Install the official patched release when available, update the active preview pins and repeat installation, functional and dependency checks. This exposure assessment does not establish safety for arbitrary third-party extensions or untrusted image processing.
+
+RC2 verification repeated the dependency scan (62 packages, one Pillow advisory, zero skipped entries and no fix version listed) and all 349 tests (123.72 seconds, existing Starlette warning). The original two locks and six outputs, all 24 evidence digests and pip check passed.
+
 ## Distribution and verification
 
 The wheel contains the installable SDK, mathematical engine and CLI. The full source checkout or source distribution provides the preserved studies, assets, examples, apps, tests and reports. The source distribution excludes local caches and developer environments. The local Git source archive contains tracked files only. Distribution artifact hashes are recorded alongside the artifacts.
@@ -30,4 +40,4 @@ A newly created Windows Python 3.11 virtual environment installed the pinned cor
 
 ## Remaining release limitations
 
-The candidate is suitable for local approved-public/synthetic research review. Before a stable public release, rerun hosted CI and dependency checks, resolve or explicitly assess the outstanding dependency advisory, and confirm any remaining third-party attribution with the project owner. Real institutional data require independent security review and access, retention and key management infrastructure. New clinical evidence is required for independent MRI references, vascular models, structured language panels, hospital/temporal shifts and human reviewer outcomes. The candidate makes no clinical effectiveness or regulatory compliance claim.
+The candidate is suitable for approved-public/synthetic research review. Before a stable public release, rerun hosted CI and dependency checks and upgrade Pillow when an official patched release is available. Third-party image usage terms are documented. Real institutional data require independent security review and access, retention and key management infrastructure. New clinical evidence is required for independent MRI references, vascular models, structured language panels, hospital/temporal shifts and human reviewer outcomes. The candidate makes no clinical effectiveness or regulatory compliance claim.

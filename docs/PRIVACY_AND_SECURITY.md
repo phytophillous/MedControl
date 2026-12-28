@@ -2,6 +2,8 @@
 
 Use synthetic or appropriately licensed public material only. Do not upload clinical files. Use random study keys and remove identifiers, free text, DICOM headers and burned-in identifiers upstream. This software cannot guarantee anonymity. Do not put secrets or patient data in provenance, URLs, feedback or logs. Store keys outside the repository. Restrict access to authorized users and encrypted storage. Delete exports and session data after approved retention ends.
 
+The tested Pillow dependency has an open [ImageMath crash advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9). The existing workflows do not call the affected operators. Keep image preparation limited to the approved public sources and upgrade to the official patched release once published. See the [release exposure assessment](RELEASE_REVIEW.md).
+
 ## Site experiments
 
 For M2, see [local data protection and encrypted sums](SECURE_AGGREGATION.md). The optional BFV prototype performs a local encrypted aggregation with a separate trustee and a complete nonempty roster. Production transport, independent audit and privacy accounting remain open.

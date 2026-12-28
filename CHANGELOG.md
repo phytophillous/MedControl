@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.0rc2 (unreleased research candidate)
+
+* Completed the image license and provenance review, including the bundled NIH thumbnails and optional Pexels credit.
+* Assessed application exposure to the open Pillow ImageMath advisory and documented the pending upstream release and upgrade path.
+
 ## 2.0.0rc1 (unreleased research candidate)
 
 * Rechecked the preserved studies and clarified the limits of the label-noise sensitivity calculation and disagreement formulas.

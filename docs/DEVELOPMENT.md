@@ -1,5 +1,9 @@
 # Development checks
 
+## RC2 — Image rights and Pillow follow-up
+
+Windows Python 3.11.4, full optional environment. All 349 tests passed in 123.72 seconds with the existing Starlette TestClient deprecation warning. Original two locks and six outputs matched, all 24 retrospective evidence digests verified, and pip check succeeded. The fresh scan of 62 pinned dependencies retained the one Pillow advisory with no fixed version listed and no skipped dependencies. Image provenance and the exposure assessment are in [release review](RELEASE_REVIEW.md). The original research and dashboard assets were preserved.
+
 ## M8A and M8B — Research release candidate
 
 Windows Python 3.11.4, full optional environment. 349 tests passed in 101.25 seconds with the existing Starlette TestClient deprecation warning. Original two locks and all six outputs verified; M5 separate lock and M6 result-lock test passed. `pip check` succeeded. The independent AI review reproduced saved real-case results and identified two scientific interpretation caveats and an order-sensitive review-history bug; the documentation and queue identity were corrected. The release evidence manifest adds retrospective output digests without changing study locks. The fresh dependency scan retains the one known Pillow advisory. See [release review](RELEASE_REVIEW.md) and [research evidence](RESEARCH_EVIDENCE.md) for limitations.
