@@ -1,0 +1,44 @@
+{
+  "study": "m5-synthetic-v1",
+  "seeds": {
+    "development": 7011,
+    "threshold": 7012,
+    "test": 7013,
+    "trajectory": 7014,
+    "policy": 7015,
+    "bootstrap": 7016
+  },
+  "cases_per_batch": 30,
+  "development_batches": 32,
+  "development_folds": 4,
+  "test_batches": 24,
+  "calibration_windows": 80,
+  "trajectories": 24,
+  "windows_per_trajectory": 12,
+  "change_window": 6,
+  "budgets": [0, 8, 16, 24],
+  "reviewers": [
+    {"name": "reviewer-a", "sensitivity": 0.92, "induced": 0.01, "capacity": 6},
+    {"name": "reviewer-b", "sensitivity": 0.65, "induced": 0.05, "capacity": 8}
+  ],
+  "reviewer_sensitivity_profile": [
+    {"name": "reviewer-a", "sensitivity": 0.75, "induced": 0.04, "capacity": 6},
+    {"name": "reviewer-b", "sensitivity": 0.50, "induced": 0.08, "capacity": 8}
+  ],
+  "regularization": 1.0,
+  "bootstrap_resamples": 5000,
+  "alarm_quantile": 0.95,
+  "psi_cuts": [0.2, 0.4, 0.6, 0.8],
+  "scenarios": [
+    {"name": "stationary", "quality_beta": [5, 3], "prevalence": [0.6, 0.3, 0.1],
+     "error_offset": 0.0, "shared_error": 0.25, "confidence_scale": 1.0},
+    {"name": "quality_shift", "quality_beta": [2, 5], "prevalence": [0.6, 0.3, 0.1],
+     "error_offset": 0.0, "shared_error": 0.25, "confidence_scale": 1.0},
+    {"name": "label_shift", "quality_beta": [5, 3], "prevalence": [0.25, 0.35, 0.4],
+     "error_offset": 0.0, "shared_error": 0.25, "confidence_scale": 1.0},
+    {"name": "hidden_error_shift", "quality_beta": [5, 3], "prevalence": [0.6, 0.3, 0.1],
+     "error_offset": 0.20, "shared_error": 0.75, "confidence_scale": 1.0},
+    {"name": "confidence_shift", "quality_beta": [5, 3], "prevalence": [0.6, 0.3, 0.1],
+     "error_offset": 0.0, "shared_error": 0.25, "confidence_scale": 0.45}
+  ]
+}

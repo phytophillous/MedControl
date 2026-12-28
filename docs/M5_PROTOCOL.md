@@ -1,0 +1,25 @@
+# M5 synthetic oversight and robustness protocol
+
+The prespecified design in configs/m5_synthetic.json adds a separate synthetic investigation. Preserve the earlier locked studies, results and policies. All model, reviewer and acquisition parameters are stipulated. No inference about patients, institutions or clinical reviewer performance follows from this experiment.
+
+## Panels and signals
+
+Generate three categorical classes with fixed class probabilities in each scenario. Draw observable image quality from a beta distribution. Conditional error frequencies depend on quality and class. Generate correlated draft and monitor error indicators by mixing a shared uniform draw with independent uniform draws, keeping the conditional marginal error frequencies fixed within each condition. If wrong, each model independently selects a different class. Uncertainty is an observable function of quality and independent noise, with a confidence-scale intervention in one scenario. The public shift indicator is a bounded function of current observable quality, computed identically in all scenarios. Neither uncertainty nor the indicator sees the reference, the realized error or the intervention label. Costs are positive integer review units, and severity is an illustrative public weight.
+
+Use disjoint random streams for development, threshold calibration, test, trajectories, policy tie breaks and bootstrap. Give every batch distinct patient keys. Train only on stationary development cases. Use four grouped development folds to compare fitted error and joint-error estimates by Brier score and log loss, with fixed L2 regularization. Fit the final model once on the complete development panel. Test references are reserved for evaluation.
+
+## Oversight estimand
+
+The primary expected residual error is (number of initial errors minus expected net corrections) divided by all cases. For an assigned reviewer with sensitivity s and induced error probability f, the realized expected correction contribution is s if the draft is wrong and -f if correct. The objective uses fitted draft error probability p in p*s-(1-p)*f. It is an expected error-count gain under hypothetical reviewer parameters. Joint failure estimates are distinct from predicted draft error and serve as descriptive or ranking signals; they are not a clinical risk score.
+
+Compare all existing greedy policies with fitted draft-error policies. Cross four-cell and logistic estimates with gain-per-cost greedy and integer mixed-integer linear programming allocation. Include an intercept-only and uncertainty-only ablation, a disagreement ablation with uncertainty plus disagreement, and the full fitted features of uncertainty, disagreement and observed shift. Allocate at most one reviewer per case, budget in integer cost units, and each reviewer capacity in cases. Reviewer profiles are identical across comparisons. Report risk, coverage, cost, net gain per cost, unnecessary review fraction and false alerts among disagreements. Repeat with the lower-sensitivity reviewer profile at the prespecified middle budget of 16.
+
+Within each scenario, profile and budget compare policies over the same independent 24 test batches. Report mean expected residual risk, paired differences versus random and matched greedy, and 95% paired percentile intervals from 5,000 whole-batch draws. The intervals condition on the fitted development model and describe synthetic variability. They are exploratory and no claim of statistical superiority or multiplicity-controlled discovery is prespecified. Report timing separately.
+
+## Robustness
+
+Use a pooled stationary development reference and 80 independent stationary windows to freeze 95th-percentile alarm thresholds for quality Wasserstein distance and uncertainty PSI with fixed cuts. A threshold just above the chosen order statistic avoids inflated alarms from ties at a discretized cutoff. Evaluate 24 independent trajectories per scenario, each 12 equal-size windows, with an intervention at index 6 in nonstationary scenarios. The evaluator alone sees the change index.
+
+The stationary scenario is a null control. The quality intervention changes observable quality; the class-prevalence intervention changes labels; the hidden-error intervention changes the conditional failure generator and error dependence while keeping quality and uncertainty laws fixed; the confidence intervention changes uncertainty and assigned probability without changing the conditional error mechanism. These are isolated synthetic mechanisms rather than estimates from specific hospitals, devices or demographic groups. Do not equate an observable alarm with a change in diagnosis accuracy.
+
+Report pre-change per-window false alarms, the stationary probability of any alarm over an entire trajectory, hits, misses and delay conditional on detection (in windows, zero immediate). Report calibration, performance and error-overlap drift on pooled independent scenario test panels. Do not treat repeated windows or policy conditions as independent patients.
