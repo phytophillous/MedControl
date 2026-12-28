@@ -1,5 +1,11 @@
 # Development checks
 
+## M4 — Integrity, key custody and authenticated HPKE messages
+
+Windows, Python 3.11.4. All 304 tests passed in 69.86 seconds, including thirteen new integrity, key serialization, protected message and benchmark tests. pip check found no broken dependencies. Both original locks and all six outputs verified. Protected research assets match v1.0.0. The existing Starlette TestClient deprecation warning remains.
+
+The ML-DSA-65-signed ML-KEM-768 HPKE example delivered a 9,868-byte encrypted envelope between separate processes. Tests exercised tampering, malformed input, wrong recipient and contract, invalid ciphertext before a valid retry, rotation, revocation, same-slot replay across restarts, concurrent claims and encrypted PKCS#8 key loading. A read-only AI expert reviewed the method and final code. The checked-in benchmark report contains 30 measured repetitions for each of six algorithm paths. Independent security audit and authenticated remote deployment remain pending. See POST_QUANTUM_SECURITY.md.
+
 ## M3 — Differential privacy and persistent budget accounting
 
 Windows, Python 3.11.4. All 291 tests passed in 79.72 seconds, including ten new mechanism, ledger and synthetic utility tests. Editable install with the dp extra succeeded and pip check found no broken dependencies. Both original locks and all six outputs verified. Protected research assets match v1.0.0. The existing Starlette TestClient deprecation warning remains.

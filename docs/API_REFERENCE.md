@@ -35,3 +35,5 @@ simulate(condition, protocols, budget, seed, batches, tables=None) wraps the pai
 The optional research workflow in `medcontrol.federated` accepts serialized site-level paired error summaries under a shared round contract. See [the multi-site guide](FEDERATED_EVALUATION.md) for a runnable example and interpretation.
 
 The `medcontrol.differential_privacy` module provides `PatientPair`, `PrivacyLedger.release` and `PrivacyLedger.budget` for one-patient-per-cell noisy releases under an explicit trusted-curator scope. See [the private release guide](DIFFERENTIAL_PRIVACY.md) for setup, reproducible examples and accounting assumptions.
+
+The optional `medcontrol.integrity`, `medcontrol.key_storage` and `medcontrol.secure_messages` modules provide signed artifact verification, trusted signing-key rotation, durable replay rejection, encrypted PKCS#8 export and HPKE-protected site messages. See [the post-quantum guide](POST_QUANTUM_SECURITY.md) for entry points and local examples.

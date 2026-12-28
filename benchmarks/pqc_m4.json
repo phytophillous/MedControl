@@ -1,0 +1,223 @@
+{
+  "python": "3.11.4",
+  "system": "Windows",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "cryptography": "51.0.1",
+  "payload_size": 1024,
+  "warmup_rounds": 1,
+  "results": [
+    {
+      "algorithm": "Ed25519",
+      "repetitions": 30,
+      "elapsed_ns": {
+        "median": 251600.0,
+        "p95": 282100,
+        "min": 237900,
+        "max": 383200
+      },
+      "cpu_ns": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "python_peak": {
+        "median": 1243.0,
+        "p95": 1243,
+        "min": 1115,
+        "max": 1243
+      },
+      "public_bytes": {
+        "min": 32,
+        "max": 32
+      },
+      "private_bytes": {
+        "min": 32,
+        "max": 32
+      },
+      "payload_bytes": {
+        "min": 64,
+        "max": 64
+      }
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "repetitions": 30,
+      "elapsed_ns": {
+        "median": 442850.0,
+        "p95": 868600,
+        "min": 400200,
+        "max": 1688700
+      },
+      "cpu_ns": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "python_peak": {
+        "median": 4360.0,
+        "p95": 4432,
+        "min": 4360,
+        "max": 4464
+      },
+      "public_bytes": {
+        "min": 1952,
+        "max": 1952
+      },
+      "private_bytes": {
+        "min": 32,
+        "max": 32
+      },
+      "payload_bytes": {
+        "min": 3309,
+        "max": 3309
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "repetitions": 30,
+      "elapsed_ns": {
+        "median": 175050.0,
+        "p95": 186400,
+        "min": 168400,
+        "max": 197600
+      },
+      "cpu_ns": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "python_peak": {
+        "median": 419.0,
+        "p95": 419,
+        "min": 419,
+        "max": 419
+      },
+      "public_bytes": {
+        "min": 32,
+        "max": 32
+      },
+      "private_bytes": {
+        "min": 32,
+        "max": 32
+      },
+      "payload_bytes": {
+        "min": 32,
+        "max": 32
+      }
+    },
+    {
+      "algorithm": "ML-KEM-768",
+      "repetitions": 30,
+      "elapsed_ns": {
+        "median": 304250.0,
+        "p95": 334500,
+        "min": 296100,
+        "max": 378400
+      },
+      "cpu_ns": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 15625000
+      },
+      "python_peak": {
+        "median": 1395.0,
+        "p95": 1395,
+        "min": 1395,
+        "max": 1418
+      },
+      "public_bytes": {
+        "min": 1184,
+        "max": 1184
+      },
+      "private_bytes": {
+        "min": 64,
+        "max": 64
+      },
+      "payload_bytes": {
+        "min": 1088,
+        "max": 1088
+      }
+    },
+    {
+      "algorithm": "HPKE-X25519",
+      "repetitions": 30,
+      "elapsed_ns": {
+        "median": 260050.0,
+        "p95": 313000,
+        "min": 250600,
+        "max": 433300
+      },
+      "cpu_ns": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "python_peak": {
+        "median": 2537.0,
+        "p95": 2537,
+        "min": 2537,
+        "max": 2537
+      },
+      "public_bytes": {
+        "min": 32,
+        "max": 32
+      },
+      "private_bytes": {
+        "min": 32,
+        "max": 32
+      },
+      "payload_bytes": {
+        "min": 1072,
+        "max": 1072
+      },
+      "plaintext_bytes": {
+        "min": 1024,
+        "max": 1024
+      }
+    },
+    {
+      "algorithm": "HPKE-ML-KEM-768",
+      "repetitions": 30,
+      "elapsed_ns": {
+        "median": 367500.0,
+        "p95": 413900,
+        "min": 354700,
+        "max": 471400
+      },
+      "cpu_ns": {
+        "median": 0.0,
+        "p95": 15625000,
+        "min": 0,
+        "max": 15625000
+      },
+      "python_peak": {
+        "median": 3657.0,
+        "p95": 3657,
+        "min": 3657,
+        "max": 3657
+      },
+      "public_bytes": {
+        "min": 1184,
+        "max": 1184
+      },
+      "private_bytes": {
+        "min": 64,
+        "max": 64
+      },
+      "payload_bytes": {
+        "min": 2128,
+        "max": 2128
+      },
+      "plaintext_bytes": {
+        "min": 1024,
+        "max": 1024
+      }
+    }
+  ]
+}

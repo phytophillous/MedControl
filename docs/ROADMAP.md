@@ -28,8 +28,9 @@ Local data protection and an optional BFV encrypted-sum prototype are implemente
 
 ### M4 — Integrity and communication (10, 11, 17)
 
-- [ ] Extend current local signature and key establishment trials to signed round manifests, trusted key rotation, tamper and replay rejection and authenticated transport via maintained libraries.
-- [ ] Repeat classical and post-quantum benchmarks. Report timing distributions, memory scope, key and payload sizes and communication cost separately.
+- [x] Extend local signature and key establishment trials to signed round manifests, trusted key rotation, tamper and replay rejection and authenticated HPKE messages in a separate-process synthetic exchange.
+- [x] Repeat classical and post-quantum benchmarks. Report timing distributions, memory scope, key and payload sizes and communication cost separately.
+- [ ] Independently review the protocol and key custody, and validate authenticated remote deployment before sensitive data use. See [M4 guide](POST_QUANTUM_SECURITY.md).
 
 ### M5 — Oversight and robustness (5–8, 12, 15, 16)
 
