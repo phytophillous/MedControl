@@ -3,11 +3,11 @@
   "files": {
     "benchmarks/demo.json": "45739e199035aeac58b8673ab8a0acc025f24ab385c4253ef6aef3456fcb41ce",
     "benchmarks/m1_demo_bundle.json": "f3d5b20cbfd0b29bf95c8bf5a85ab06e0cf25ef3f0d752e071599be2e3b21b40",
-    "benchmarks/m2_secure_demo.json": "2185a55f706c4281e9a5c6cf490e174c2101934b14c8b67e4c0eea62076bbd6b",
-    "benchmarks/m3_dp_utility.json": "6388860d9b0d43bb88ac2d9d7dcf20d647fe11c4ebbb83048fed2b1000448b9e",
-    "benchmarks/m5_synthetic_report.json": "0cd95c637694a82e81d3b1ffda53653a9a0dcc6a277ff65e794e55d9f23bdc79",
-    "benchmarks/m6_mri_edit_agreement.json": "321cadd69dfe3a4408f41104263c1f511d6cb32e9d44a16ba4174a796da94e35",
-    "benchmarks/pqc_m4.json": "2e2b421a2351887597c9be32075ce8be667a38c7325bed5955af814eb926b7ff",
+    "benchmarks/m2_secure_demo.json": "aae2591274af657e6c2525867a5f6e0fb841fe16a56eef70e3fea801a0db3faa",
+    "benchmarks/m3_dp_utility.json": "f2aaf93a844e9c9ad2b619b224aa60c8f7d32711a6a94121be9205d13f1b37df",
+    "benchmarks/m5_synthetic_report.json": "240aa933551d3155c9ae4ee1da21026c2646db3aeedd143a3e5401778a12d838",
+    "benchmarks/m6_mri_edit_agreement.json": "ef65b1293a0d260f4276e425a2d457bb1147100e0f742fe0d4d252603f1359ec",
+    "benchmarks/pqc_m4.json": "5a4bfecb59d958d3483cdfa165445ee8b63755b03e0d663e701937b9da766d55",
     "configs/LOCK.json": "4250deca6a8501454fd5a948da68d6657bd610416498dd95672b1048dad1e957",
     "configs/M5_LOCK.json": "010007f41874f8f0f8a52b4449967f944998f61c4d1f9c72d7ea61f1523beb31",
     "configs/M6_LOCK.json": "db31bbfda676b21038bc4001996058a38ba82edcbe9755299ca7e2e9ea6ea730",
@@ -25,5 +25,6 @@
     "results/real/info.json": "e2e4540211f0b53d613eda9be3ec57ec468f46f0da4f9a1e26734c36d97ab5dd",
     "results/real/risks.csv": "b242a7326e86de18d6ac4b834896a89ee954656a56b5f5a9da5baf3a6e555507",
     "results/stress_grid.csv": "26db25461a7203c8e4a1f3c299d2b85bf3030ed8a2de97ce0833762668e166ba"
-  }
+  },
+  "normalization": "CRLF to LF"
 }
