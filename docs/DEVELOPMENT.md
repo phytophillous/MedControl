@@ -1,5 +1,9 @@
 # Development checks
 
+## First public release and hosted CI
+
+Version 2.0.0 was published on GitHub with verified wheel, source distribution, source archive and SHA-256 checksums. The reviewed implementation retained the 349 passing local regression tests; final version and package smoke checks passed. The first hosted workflow identified a test collection error when using the pytest console entry point on Ubuntu and an outdated runner setuptools installation. Both imaging jobs passed. The optional functional tests passed before the dependency audit reported the known Pillow advisory and runner setuptools findings. The main branch workflow now invokes `python -m pytest`, keeps independent matrix jobs running, and installs setuptools 84.2.1 before auditing the optional environment. The released tag and its assets remain immutable. The Pillow advisory is still reported by CI.
+
 ## RC2 — Image rights and Pillow follow-up
 
 Windows Python 3.11.4, full optional environment. All 349 tests passed in 123.72 seconds with the existing Starlette TestClient deprecation warning. Original two locks and six outputs matched, all 24 retrospective evidence digests verified, and pip check succeeded. The fresh scan of 62 pinned dependencies retained the one Pillow advisory with no fixed version listed and no skipped dependencies. Image provenance and the exposure assessment are in [release review](RELEASE_REVIEW.md). The original research and dashboard assets were preserved.
