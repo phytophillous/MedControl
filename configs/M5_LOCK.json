@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "files": {
+    "configs/m5_synthetic.json": "611f0c3dc73fe5f36fb6dac1a990b0bec537b7271f3c8dd8c4a0f845742e2748",
+    "docs/M5_PROTOCOL.md": "33bc5d5f5f14bfceeeb29ab8c1940d4e50a2f9e9baf64bf22ebb9a2fb3b96692",
+    "examples/m5_study.py": "2f360b42d2a03e642dc3b9a7be978021feaebaf858075a4b85badb2333c77f88",
+    "src/medcontrol/evaluation/m5.py": "5942c86f78a170a98c3688628de1e338014724d896768159c1efe349ef888ced",
+    "src/medcontrol/review/advanced.py": "6eae30f452c3dd4ec604175363a9551edb6dd9f3d663d86b404af59600ee99d2",
+    "src/medcontrol/review/__init__.py": "b87ad2204c1ee6810ecdcaddb5febd34132acac0fcf78593fbd22f85babfbdb6",
+    "src/medcontrol/robustness.py": "bde0946af192bc9e26e9451799e18662124c1e8c265f917a657677b78aa37f86",
+    "src/medcontrol/reliability/__init__.py": "69a1e110b13dbdb6baa040aad469597dd370f522fb0270a379a60f10e1d48e58",
+    "src/medcontrol/core/paired_counts.py": "6255bcb493cebc8a3defc7da840fccdfaa948c534b4c9f729827ed915502cd63",
+    "src/medcontrol/core/schemas.py": "d061220853a3ab3f02036646580ec6c1d6d9eeadbe1a44e397b1dd4d44ffeb7e",
+    "src/medcontrol/statistics.py": "5095b7fbff9acfc938a8bf8d60d4b5996301946efa396c413809d3d9d72c2bdc",
+    "src/medcontrol/oversight.py": "0b24b77d1d8e431474f3ace714faaedfda434863dcee89fdff64dd6e6fb56db1"
+  }
+}
