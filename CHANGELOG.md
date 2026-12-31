@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+* Added an exploratory, not pre-specified analysis of spending part of the review budget on a random audit of model agreements. Locked files and results are unchanged. See [docs/AGREEMENT_AUDIT.md](docs/AGREEMENT_AUDIT.md).
+
 ## 2.0.0 (2026-12-28)
 
 * First public research release of MedControl 2.0, incorporating the preserved 1.0 research baseline and the reviewed RC2 implementation.

@@ -216,6 +216,7 @@ The preserved 1.0 study redistributes approved public NIH X-rays and dataset-spe
 |---|---|
 | [Protocol](docs/PROTOCOL.md) | Written before the locked data |
 | [Real cases](docs/REAL_CASES.md), [their protocol](docs/REAL_CASES_PROTOCOL.md) | Real X-rays and model errors |
+| [Agreement audit](docs/AGREEMENT_AUDIT.md) | Exploratory: reviewing a random sample of the cases where both models agree |
 | [Mathematics](docs/MATHEMATICS.md) | Derivations and checks |
 | [Literature](docs/LITERATURE.md) | Comparison matrix and novelty limits |
 | [Threat model](docs/THREAT_MODEL.md), [Metrics](docs/METRICS.md) | Definitions |
